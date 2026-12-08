@@ -4172,7 +4172,7 @@ export function Demo() {
       { name: "onValueChange", type: '(code: LanguageCode) => void', description: "Called when someone picks another one. Save it here." },
       { name: "languages", type: 'LanguageCode[]', description: "Which languages to offer, in order. Defaults to all of them." },
       { name: "regions", type: 'Partial<Record<LanguageCode, Region>>', description: "Another flag for a language, such as US for English." },
-      { name: "compact", type: 'boolean', default: 'false', description: "Shows only the flag or logo in the button." },
+      { name: "trigger", type: '"pill" | "bar" | "icon" | "row"', default: '"pill"', options: ["pill", "bar", "icon", "row"], description: "Button style: filled pill, plain for strips, mark only for tight spaces, or a full width settings row." },
       { name: "align", type: '"start" | "center" | "end"', default: '"end"', description: "Which edge of the button the menu lines up with." },
       { name: "experience", type: '"app" | "website"', default: '"app"', description: "An app opens a bottom sheet on phones; a website keeps the menu." },
       { name: "disabled", type: 'boolean', default: 'false', description: "Stops the menu opening." },
@@ -4203,7 +4203,7 @@ export function Demo() {
       { name: "onValueChange", type: '(code: CurrencyCode) => void', description: "Called when someone picks another one. Save it here." },
       { name: "currencies", type: 'CurrencyCode[]', description: "Which currencies to offer, in order. Defaults to all of them." },
       { name: "note", type: 'ReactNode', description: "A line under the list, such as whether choosing converts money." },
-      { name: "compact", type: 'boolean', default: 'false', description: "Shows only the flag or logo in the button." },
+      { name: "trigger", type: '"pill" | "bar" | "icon" | "row"', default: '"pill"', options: ["pill", "bar", "icon", "row"], description: "Button style: filled pill, plain for strips, mark only for tight spaces, or a full width settings row." },
       { name: "align", type: '"start" | "center" | "end"', default: '"end"', description: "Which edge of the button the menu lines up with." },
       { name: "experience", type: '"app" | "website"', default: '"app"', description: "An app opens a bottom sheet on phones; a website keeps the menu." },
       { name: "disabled", type: 'boolean', default: 'false', description: "Stops the menu opening." },
@@ -4238,7 +4238,7 @@ export function Demo() {
       { name: "prefix", type: "string", description: "Words before the chosen place, such as Deliver to." },
       { name: "placeholder", type: "string", default: "\"Choose location\"", description: "Button text before anything is chosen." },
       { name: "note", type: "ReactNode", description: "A line under the list." },
-      { name: "compact", type: "boolean", default: "false", description: "Shows only the flag once a place is chosen." },
+      { name: "trigger", type: '"pill" | "bar" | "icon" | "row"', default: '"pill"', options: ["pill", "bar", "icon", "row"], description: "Button style: filled pill, plain for strips, mark only for tight spaces, or a full width settings row." },
       { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Which edge of the button the menu lines up with." },
       { name: "experience", type: "\"app\" | \"website\"", default: "\"app\"", description: "An app opens a bottom sheet on phones; a website keeps the menu." },
       { name: "disabled", type: "boolean", default: "false", description: "Stops the menu opening." },
@@ -4250,6 +4250,37 @@ import { LocationSwitcher } from "@/components/ui/location-switcher"
 
 export function Demo() {
   return <LocationSwitcher prefix="Deliver to" onValueChange={(location) => console.log(location)} />
+}`,
+  },
+  {
+    name: "Region switcher",
+    href: "/components/regionswitcher",
+    category: "core",
+    isNew: true,
+    registry: "region-switcher",
+    description: "One button for location, language and currency together.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/region-switcher.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "The button sums up the current choices. It opens a list of settings, and each one opens its own searchable list. Phones use bottom sheets.",
+    props: [
+      { name: "sections", type: "RegionSection[]", default: "[\"location\", \"language\", \"currency\"]", description: "Which settings to show, in order." },
+      { name: "trigger", type: "\"pill\" | \"bar\" | \"icon\"", default: "\"pill\"", description: "Button style: filled pill, plain for strips, or globe only." },
+      { name: "location, language, currency", type: "Location, LanguageCode, CurrencyCode", description: "The current choices, when you control them." },
+      { name: "onLocationChange, onLanguageChange, onCurrencyChange", type: "functions", description: "Called with each new choice. Save it here." },
+      { name: "locations, languages, currencies", type: "arrays", description: "What to offer in each list." },
+      { name: "onDetect", type: "() => Promise<Location>", description: "Your current location lookup." },
+      { name: "currencyNote", type: "ReactNode", description: "A line under the currency list." },
+      { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Which edge of the button the menu lines up with." },
+      { name: "experience", type: "\"app\" | \"website\"", default: "\"app\"", description: "An app opens bottom sheets on phones; a website keeps menus." },
+      { name: "className", type: "string", description: "Extra classes merged onto the button." },
+    ],
+    usage: `"use client"
+
+import { RegionSwitcher } from "@/components/ui/region-switcher"
+
+export function Demo() {
+  return <RegionSwitcher onCurrencyChange={(code) => console.log(code)} />
 }`,
   },
   {

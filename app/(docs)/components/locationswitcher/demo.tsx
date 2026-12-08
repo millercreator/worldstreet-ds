@@ -2,32 +2,32 @@
 
 import { useState } from "react";
 import { LocationSwitcher, type Location } from "@/components/ui/location-switcher";
-import { LOCATIONS } from "@/components/ui/locations";
 
 // stands in for a platform's own lookup; this demo never reads your location
 const fakeDetect = () =>
   new Promise<Location>((resolve) => setTimeout(() => resolve({ country: "NG", area: "Lagos" }), 1200));
 
+const STYLES = [
+  ["pill", "Pill: headers and forms"],
+  ["bar", "Bar: strips and toolbars"],
+  ["icon", "Icon: tight spaces"],
+  ["row", "Row: settings and menus"],
+] as const;
+
 export default function LocationSwitcherDemo() {
   const [location, setLocation] = useState<Location | null>(null);
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-stack-xl p-card">
-      <div className="flex flex-col items-center gap-stack-sm">
-        <LocationSwitcher
-          value={location}
-          onValueChange={setLocation}
-          onDetect={fakeDetect}
-          label="Delivery location"
-          prefix="Deliver to"
-        />
-        <p className="type-caption text-fg-muted">Detection here is simulated and always answers Lagos.</p>
-      </div>
-
-      <div className="flex flex-col items-center gap-stack-sm">
-        <span className="type-label text-fg">One country only</span>
-        <LocationSwitcher locations={LOCATIONS.filter((place) => place.code === "GH")} />
-      </div>
+    <div className="flex h-full flex-col items-center justify-center gap-stack-md p-card">
+      <ul className="flex w-full max-w-sm flex-col gap-stack-md">
+        {STYLES.map(([style, label]) => (
+          <li key={style} className="flex flex-col items-start gap-stack-xs">
+            <span className="type-caption text-fg-muted">{label}</span>
+            <LocationSwitcher trigger={style} value={location} onValueChange={setLocation} onDetect={fakeDetect} prefix="Deliver to" />
+          </li>
+        ))}
+      </ul>
+      <p className="type-caption text-fg-muted">Detection here is simulated and always answers Lagos.</p>
     </div>
   );
 }

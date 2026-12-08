@@ -24,7 +24,7 @@ const COMPONENT_GROUPS: Record<string, string[]> = {
   Navigation: ["tabs", "breadcrumb", "pagination", "navigationmenu"],
   Overlays: ["sheet", "tooltip"],
   Feedback: ["toast", "progress", "notificationbell", "emojireaction"],
-  Platform: ["platformrail", "platformswitcher", "languageswitcher", "currencyswitcher", "locationswitcher"],
+  Platform: ["platformrail", "platformswitcher", "languageswitcher", "currencyswitcher", "locationswitcher", "regionswitcher"],
 };
 
 const library = components.filter((c) => !["patterns", "templates", "labs"].includes(c.category));

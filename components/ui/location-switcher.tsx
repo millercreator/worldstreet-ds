@@ -15,7 +15,7 @@ type Location = { country: string; area?: string };
 
 type LocationSwitcherProps = Pick<
   PreferenceSwitcherProps,
-  "note" | "compact" | "align" | "experience" | "disabled" | "className"
+  "note" | "trigger" | "align" | "experience" | "disabled" | "className"
 > & {
   value?: Location | null;
   defaultValue?: Location | null;
@@ -72,6 +72,9 @@ function LocationSwitcher({
   const place = only ?? locations.find((p) => p.code === step);
   const chosen = locations.find((p) => p.code === current?.country);
   const text = chosen ? (current?.area ? `${current.area}, ${chosen.name}` : chosen.name) : placeholder;
+
+  // the button has room for one name; the accessible name keeps both
+  const short = chosen ? (current?.area ?? chosen.name) : placeholder;
 
   const changeOpen = (next: boolean) => {
     setOpen(next);
@@ -152,17 +155,15 @@ function LocationSwitcher({
       options={options}
       value={current ? keyOf(current) : ""}
       valueLabel={text}
-      triggerMark={
-        chosen ? <PlaceMark code={chosen.code} /> : <MapPinIcon aria-hidden className="size-icon-sm shrink-0" />
-      }
+      glyph={<MapPinIcon aria-hidden />}
       triggerText={
         prefix && chosen ? (
           <>
             <span className="text-fg-muted">{prefix} </span>
-            {text}
+            {short}
           </>
         ) : (
-          text
+          short
         )
       }
       open={open}

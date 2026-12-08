@@ -18,8 +18,20 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ## 2026-12-08
 
+### Breaking
+
+- `language-switcher`, `currency-switcher`, `location-switcher`: the `compact` prop is gone.
+  - Action: replace `compact` with `trigger="icon"`.
+
+### Changed
+
+- `language-switcher`, `currency-switcher`, `location-switcher`: buttons no longer show flags, so the three can be told apart. Each has its own mark and a down arrow, with `trigger` set to `pill`, `bar`, `icon` or `row`. The location button shows the area or the country, not both.
+  - Action: update all three together, then check headers where they sit.
+
 ### Added
 
+- `region-switcher`: one button for location, language and currency.
+  - Action: use it where the three would sit side by side, and pass `sections` if the platform only needs some.
 - `location-switcher`: a searchable country and area menu, with states for Nigeria, Ghana, Kenya and South Africa and an optional current location lookup.
   - Action: pass the places the platform serves in `locations`, save the choice in `onValueChange`, and pass `onDetect` only if the platform can turn coordinates into a place.
 - `language-switcher`, `currency-switcher`: shared picker updated for the location switcher.

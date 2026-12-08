@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { LanguagesIcon } from "@worldstreet/icons";
 import type { Region } from "@/components/ui/flags";
 import { LANGUAGES, LanguageSymbol, type LanguageCode } from "@/components/ui/language-symbol";
-import { PreferenceSwitcher, type PreferenceSwitcherProps } from "@/components/ui/preference-switcher";
+import { PreferenceSwitcher, TextGlyph, type PreferenceSwitcherProps } from "@/components/ui/preference-switcher";
 
-type LanguageSwitcherProps = Pick<PreferenceSwitcherProps, "compact" | "align" | "experience" | "disabled" | "className"> & {
+type LanguageSwitcherProps = Pick<PreferenceSwitcherProps, "trigger" | "align" | "experience" | "disabled" | "className"> & {
   value?: LanguageCode;
   defaultValue?: LanguageCode;
   onValueChange?: (code: LanguageCode) => void;
@@ -30,6 +31,8 @@ function LanguageSwitcher({
       searchLabel="Search languages"
       value={current}
       triggerText={LANGUAGES[current].nativeName}
+      glyph={<LanguagesIcon aria-hidden />}
+      shortGlyph={<TextGlyph lang={current}>{LANGUAGES[current].symbol}</TextGlyph>}
       options={languages.map((code) => ({
         value: code,
         label: LANGUAGES[code].nativeName,

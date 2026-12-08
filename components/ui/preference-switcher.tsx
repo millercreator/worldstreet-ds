@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckIcon } from "@worldstreet/icons";
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon } from "@worldstreet/icons";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -24,6 +24,13 @@ type PreferenceOption = {
   trailing?: React.ReactNode;
 };
 
+type TriggerStyle = "pill" | "bar" | "icon" | "row";
+
+// a currency sign or language letters, standing where an icon would
+function TextGlyph({ className, ...props }: React.ComponentProps<"span">) {
+  return <span aria-hidden className={cn("grid min-w-5 shrink-0 place-items-center type-label", className)} {...props} />;
+}
+
 type PreferenceSwitcherProps = Omit<React.ComponentProps<typeof Button>, "value" | "defaultValue" | "children" | "onSelect"> & {
   title: string;
   searchLabel: string;
@@ -32,14 +39,15 @@ type PreferenceSwitcherProps = Omit<React.ComponentProps<typeof Button>, "value"
   // return false to keep the panel open, such as when a choice opens a second step
   onSelect: (value: string) => boolean | void;
   triggerText: React.ReactNode;
-  triggerMark?: React.ReactNode;
+  glyph: React.ReactNode;
+  shortGlyph?: React.ReactNode;
+  trigger?: TriggerStyle;
   valueLabel?: string;
   above?: React.ReactNode;
   viewKey?: string;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   note?: React.ReactNode;
-  compact?: boolean;
   align?: "start" | "center" | "end";
   experience?: "app" | "website";
 };
@@ -53,14 +61,15 @@ function PreferenceSwitcher({
   value,
   onSelect,
   triggerText,
-  triggerMark,
+  glyph,
+  shortGlyph,
+  trigger = "pill",
   valueLabel,
   above,
   viewKey,
   open: openProp,
   onOpenChange,
   note,
-  compact = false,
   align = "end",
   experience = "app",
   className,
@@ -76,7 +85,7 @@ function PreferenceSwitcher({
   const matches = options.filter((o) =>
     needle ? plain(o.searchText ?? `${o.label} ${o.description} ${o.keywords ?? ""}`).includes(needle) : !o.searchOnly,
   );
-  const mark = triggerMark ?? selected?.mark;
+  const name = `${title}: ${valueLabel ?? selected?.label ?? value}`;
 
   const changeOpen = (next: boolean) => {
     setOwnOpen(next);
@@ -117,20 +126,41 @@ function PreferenceSwitcher({
     }
   };
 
-  const trigger = (
+  const button = (
     <Button
       data-slot="preference-switcher"
-      variant="secondary"
-      aria-label={`${title}: ${valueLabel ?? selected?.label ?? value}`}
-      // a round mark sits 4px inside its end of the pill
-      className={cn("max-w-full rounded-pill pr-4 pl-1", compact && "pr-1", !mark && "pl-4", className)}
+      data-trigger={trigger}
+      variant={trigger === "pill" ? "secondary" : "ghost"}
+      size={trigger === "pill" ? "default" : "sm"}
+      aria-label={name}
+      title={trigger === "icon" ? name : undefined}
+      className={cn(
+        "max-w-full",
+        trigger === "pill" && "px-control-x-sm",
+        trigger === "bar" && "px-2",
+        trigger === "icon" && "min-w-control-sm rounded-control px-2",
+        trigger === "row" && "h-control-lg w-full justify-start rounded-md px-3 hover:bg-surface-strong",
+        className,
+      )}
       {...props}
     >
-      {mark}
-      {(!compact || !mark) && (
-        <span lang={selected?.lang} className="truncate">
-          {triggerText}
-        </span>
+      {trigger === "icon" ? (shortGlyph ?? glyph) : glyph}
+      {trigger === "row" && (
+        <>
+          <span className="flex-1 text-left">{title}</span>
+          <span lang={selected?.lang} className="truncate text-fg-muted">
+            {triggerText}
+          </span>
+          <ChevronRightIcon aria-hidden className="size-glyph-sm text-fg-muted" />
+        </>
+      )}
+      {(trigger === "pill" || trigger === "bar") && (
+        <>
+          <span lang={selected?.lang} className="truncate">
+            {triggerText}
+          </span>
+          <ChevronDownIcon aria-hidden className="size-glyph-xs text-fg-muted" />
+        </>
       )}
     </Button>
   );
@@ -190,7 +220,7 @@ function PreferenceSwitcher({
   if (isMobile && experience === "app") {
     return (
       <Sheet open={open} onOpenChange={changeOpen}>
-        <SheetTrigger asChild>{trigger}</SheetTrigger>
+        <SheetTrigger asChild>{button}</SheetTrigger>
         <SheetContent
           side="bottom"
           aria-describedby={undefined}
@@ -213,7 +243,7 @@ function PreferenceSwitcher({
 
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={changeOpen}>
-      <PopoverPrimitive.Trigger asChild>{trigger}</PopoverPrimitive.Trigger>
+      <PopoverPrimitive.Trigger asChild>{button}</PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           data-slot="preference-switcher-content"
@@ -223,6 +253,9 @@ function PreferenceSwitcher({
           collisionPadding={8}
           className="z-popover flex max-h-(--radix-popover-content-available-height) w-72 max-w-(--radix-popover-content-available-width) origin-(--radix-popover-content-transform-origin) flex-col rounded-panel liquid-glass text-fg transition-[opacity,scale] duration-fast ease-standard starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
         >
+          <p aria-hidden className="px-4 pt-3 type-label text-fg">
+            {title}
+          </p>
           {body}
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
@@ -230,4 +263,4 @@ function PreferenceSwitcher({
   );
 }
 
-export { PreferenceSwitcher, type PreferenceOption, type PreferenceSwitcherProps };
+export { PreferenceSwitcher, TextGlyph, type PreferenceOption, type PreferenceSwitcherProps, type TriggerStyle };

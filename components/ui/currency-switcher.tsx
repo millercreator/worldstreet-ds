@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { CoinsIcon } from "@worldstreet/icons";
 import { CURRENCIES, CurrencySymbol, type CurrencyCode } from "@/components/ui/currency-symbol";
-import { PreferenceSwitcher, type PreferenceSwitcherProps } from "@/components/ui/preference-switcher";
+import { PreferenceSwitcher, TextGlyph, type PreferenceSwitcherProps } from "@/components/ui/preference-switcher";
 
 type CurrencySwitcherProps = Pick<
   PreferenceSwitcherProps,
-  "note" | "compact" | "align" | "experience" | "disabled" | "className"
+  "note" | "trigger" | "align" | "experience" | "disabled" | "className"
 > & {
   value?: CurrencyCode;
   defaultValue?: CurrencyCode;
@@ -23,6 +24,7 @@ function CurrencySwitcher({
 }: CurrencySwitcherProps) {
   const [own, setOwn] = React.useState(defaultValue);
   const current = value ?? own;
+  const sign = <TextGlyph>{CURRENCIES[current].symbol}</TextGlyph>;
 
   return (
     <PreferenceSwitcher
@@ -30,6 +32,9 @@ function CurrencySwitcher({
       searchLabel="Search currencies"
       value={current}
       triggerText={current}
+      // a long sign like CHF would repeat the code beside it
+      glyph={CURRENCIES[current].symbol.length > 2 ? <CoinsIcon aria-hidden /> : sign}
+      shortGlyph={sign}
       options={currencies.map((code) => ({
         value: code,
         label: code,

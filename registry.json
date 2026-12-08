@@ -1047,6 +1047,34 @@
       ]
     },
     {
+      "name": "region-switcher",
+      "type": "registry:ui",
+      "title": "Region switcher",
+      "description": "One button for location, language and currency together.",
+      "dependencies": [
+        "radix-ui",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/language-switcher.json",
+        "https://worldstreet-ds.vercel.app/r/currency-switcher.json",
+        "https://worldstreet-ds.vercel.app/r/location-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/region-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
