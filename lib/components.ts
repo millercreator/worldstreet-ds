@@ -4218,6 +4218,41 @@ export function Demo() {
 }`,
   },
   {
+    name: "Location switcher",
+    href: "/components/locationswitcher",
+    category: "core",
+    isNew: true,
+    registry: "location-switcher",
+    description: "A menu for choosing a country and area, with search and an optional current location lookup.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/location-switcher.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }, { name: "country-flag-icons" }],
+    interaction:
+      "Opens a menu on larger screens and a bottom sheet on phones. Picking a country with areas opens them, with the whole country as the first choice. Searching from the first step finds countries and areas. A failed or blocked lookup says why and leaves the list usable.",
+    props: [
+      { name: "value", type: "Location | null", description: "The chosen country and area, when you control it." },
+      { name: "defaultValue", type: "Location | null", default: "null", description: "The starting place when you do not." },
+      { name: "onValueChange", type: "(location: Location) => void", description: "Called when someone picks another place. Save it here." },
+      { name: "locations", type: "Place[]", description: "The countries and areas to offer. Defaults to LOCATIONS." },
+      { name: "onDetect", type: "() => Promise<Location>", description: "Your current location lookup. The option only shows when you pass it." },
+      { name: "label", type: "string", default: "\"Location\"", description: "The menu title and the button's accessible name." },
+      { name: "prefix", type: "string", description: "Words before the chosen place, such as Deliver to." },
+      { name: "placeholder", type: "string", default: "\"Choose location\"", description: "Button text before anything is chosen." },
+      { name: "note", type: "ReactNode", description: "A line under the list." },
+      { name: "compact", type: "boolean", default: "false", description: "Shows only the flag once a place is chosen." },
+      { name: "align", type: "\"start\" | \"center\" | \"end\"", default: "\"end\"", description: "Which edge of the button the menu lines up with." },
+      { name: "experience", type: "\"app\" | \"website\"", default: "\"app\"", description: "An app opens a bottom sheet on phones; a website keeps the menu." },
+      { name: "disabled", type: "boolean", default: "false", description: "Stops the menu opening." },
+      { name: "className", type: "string", description: "Extra classes merged onto the button." },
+    ],
+    usage: `"use client"
+
+import { LocationSwitcher } from "@/components/ui/location-switcher"
+
+export function Demo() {
+  return <LocationSwitcher prefix="Deliver to" onValueChange={(location) => console.log(location)} />
+}`,
+  },
+  {
     name: "Rating",
     href: "/components/rating",
     category: "core",

@@ -37,6 +37,7 @@ function CurrencySwitcher({
         mark: <CurrencySymbol code={code} size="sm" aria-hidden />,
       }))}
       onSelect={(next) => {
+        if (next === current) return;
         setOwn(next as CurrencyCode);
         onValueChange?.(next as CurrencyCode);
       }}

@@ -17,15 +17,27 @@ type PreferenceOption = {
   mark: React.ReactNode;
   keywords?: string;
   lang?: string;
+  // replaces the label and description when searching
+  searchText?: string;
+  searchOnly?: boolean;
+  current?: boolean;
+  trailing?: React.ReactNode;
 };
 
-type PreferenceSwitcherProps = Omit<React.ComponentProps<typeof Button>, "value" | "defaultValue" | "children"> & {
+type PreferenceSwitcherProps = Omit<React.ComponentProps<typeof Button>, "value" | "defaultValue" | "children" | "onSelect"> & {
   title: string;
   searchLabel: string;
   options: PreferenceOption[];
   value: string;
-  onSelect: (value: string) => void;
-  triggerText: string;
+  // return false to keep the panel open, such as when a choice opens a second step
+  onSelect: (value: string) => boolean | void;
+  triggerText: React.ReactNode;
+  triggerMark?: React.ReactNode;
+  valueLabel?: string;
+  above?: React.ReactNode;
+  viewKey?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   note?: React.ReactNode;
   compact?: boolean;
   align?: "start" | "center" | "end";
@@ -41,6 +53,12 @@ function PreferenceSwitcher({
   value,
   onSelect,
   triggerText,
+  triggerMark,
+  valueLabel,
+  above,
+  viewKey,
+  open: openProp,
+  onOpenChange,
   note,
   compact = false,
   align = "end",
@@ -49,25 +67,38 @@ function PreferenceSwitcher({
   ...props
 }: PreferenceSwitcherProps) {
   const isMobile = useIsMobile();
-  const [open, setOpen] = React.useState(false);
+  const [ownOpen, setOwnOpen] = React.useState(false);
+  const open = openProp ?? ownOpen;
   const [query, setQuery] = React.useState("");
   const rootRef = React.useRef<HTMLDivElement>(null);
   const selected = options.find((option) => option.value === value);
+  const needle = plain(query.trim());
   const matches = options.filter((o) =>
-    plain(`${o.value} ${o.label} ${o.description} ${o.keywords ?? ""}`).includes(plain(query.trim())),
+    needle ? plain(o.searchText ?? `${o.label} ${o.description} ${o.keywords ?? ""}`).includes(needle) : !o.searchOnly,
   );
+  const mark = triggerMark ?? selected?.mark;
 
   const changeOpen = (next: boolean) => {
-    setOpen(next);
-    if (!next) setQuery("");
+    setOwnOpen(next);
+    onOpenChange?.(next);
+    // cleared both ways, since a controlling parent can close the panel without coming through here
+    setQuery("");
   };
 
   const choose = (next: string) => {
-    changeOpen(false);
-    if (next !== value) onSelect(next);
+    if (onSelect(next) === false) setQuery("");
+    else changeOpen(false);
   };
 
   const rows = () => Array.from(rootRef.current?.querySelectorAll<HTMLButtonElement>("[data-option]") ?? []);
+
+  // a new step replaces the list under the focused row, so focus has to follow it
+  const shownView = React.useRef(viewKey);
+  React.useEffect(() => {
+    if (shownView.current === viewKey) return;
+    shownView.current = viewKey;
+    rootRef.current?.querySelector<HTMLButtonElement>("[data-option]")?.focus();
+  }, [viewKey]);
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     const items = rows();
@@ -90,13 +121,17 @@ function PreferenceSwitcher({
     <Button
       data-slot="preference-switcher"
       variant="secondary"
-      aria-label={`${title}: ${selected?.label ?? value}`}
+      aria-label={`${title}: ${valueLabel ?? selected?.label ?? value}`}
       // a round mark sits 4px inside its end of the pill
-      className={cn("rounded-pill pr-4 pl-1", compact && "pr-1", className)}
+      className={cn("max-w-full rounded-pill pr-4 pl-1", compact && "pr-1", !mark && "pl-4", className)}
       {...props}
     >
-      {selected?.mark}
-      {!compact && <span lang={selected?.lang}>{triggerText}</span>}
+      {mark}
+      {(!compact || !mark) && (
+        <span lang={selected?.lang} className="truncate">
+          {triggerText}
+        </span>
+      )}
     </Button>
   );
 
@@ -111,10 +146,11 @@ function PreferenceSwitcher({
           autoComplete="off"
         />
       </div>
-      <ScrollArea className="flex-1" viewportClassName="max-h-80 px-2 pb-2">
+      {above && <div className="px-2">{above}</div>}
+      <ScrollArea key={viewKey} className="flex-1" viewportClassName="max-h-80 px-2 pb-2">
         <ul aria-label={title} className="flex flex-col gap-1">
           {matches.map((option) => {
-            const current = option.value === value;
+            const current = option.current ?? option.value === value;
             return (
               <li key={option.value}>
                 <button
@@ -135,6 +171,7 @@ function PreferenceSwitcher({
                     <span className="truncate type-caption text-fg-muted">{option.description}</span>
                   </span>
                   {current && <CheckIcon aria-hidden className="size-glyph-sm shrink-0 text-fg" />}
+                  {option.trailing}
                 </button>
               </li>
             );

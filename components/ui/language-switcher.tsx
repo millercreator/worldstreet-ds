@@ -35,9 +35,11 @@ function LanguageSwitcher({
         label: LANGUAGES[code].nativeName,
         description: LANGUAGES[code].name,
         lang: code,
+        keywords: code,
         mark: <LanguageSymbol code={code} region={regions?.[code]} size="sm" aria-hidden />,
       }))}
       onSelect={(next) => {
+        if (next === current) return;
         setOwn(next as LanguageCode);
         onValueChange?.(next as LanguageCode);
       }}

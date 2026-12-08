@@ -1007,6 +1007,46 @@
       ]
     },
     {
+      "name": "location-switcher",
+      "type": "registry:ui",
+      "title": "Location switcher",
+      "description": "A menu for choosing a country and area, with search and an optional current location lookup.",
+      "dependencies": [
+        "radix-ui",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz",
+        "country-flag-icons"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/location-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/locations.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/flags.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/preference-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",

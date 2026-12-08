@@ -23,7 +23,7 @@
     },
     {
       "path": "components/ui/flags.ts",
-      "content": "import { AE, AU, BR, CA, CH, CN, DE, EG, ES, ET, EU, FR, GB, GH, IN, JP, KE, KR, NG, PT, RU, SA, TZ, US, ZA } from \"country-flag-icons/react/3x2\";\n\nconst FLAGS = { AE, AU, BR, CA, CH, CN, DE, EG, ES, ET, EU, FR, GB, GH, IN, JP, KE, KR, NG, PT, RU, SA, TZ, US, ZA };\n\ntype Region = keyof typeof FLAGS;\n\nexport { FLAGS, type Region };\n",
+      "content": "import {\n  AE, AU, BR, CA, CH, CI, CM, CN, DE, EG, ES, ET, EU, FR, GB, GH,\n  IN, JP, KE, KR, MA, NG, PT, RU, RW, SA, SN, TZ, UG, US, ZA,\n} from \"country-flag-icons/react/3x2\";\n\nconst FLAGS = {\n  AE, AU, BR, CA, CH, CI, CM, CN, DE, EG, ES, ET, EU, FR, GB, GH,\n  IN, JP, KE, KR, MA, NG, PT, RU, RW, SA, SN, TZ, UG, US, ZA,\n};\n\ntype Region = keyof typeof FLAGS;\n\nexport { FLAGS, type Region };\n",
       "type": "registry:ui"
     }
   ],

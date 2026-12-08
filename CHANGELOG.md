@@ -20,6 +20,10 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Added
 
+- `location-switcher`: a searchable country and area menu, with states for Nigeria, Ghana, Kenya and South Africa and an optional current location lookup.
+  - Action: pass the places the platform serves in `locations`, save the choice in `onValueChange`, and pass `onDetect` only if the platform can turn coordinates into a place.
+- `language-switcher`, `currency-switcher`: shared picker updated for the location switcher.
+  - Action: update them together with it, since they share `preference-switcher.tsx`.
 - `language-switcher`: a searchable language menu, a bottom sheet on phones.
   - Action: add it to the header or settings. Pass the languages the platform really supports in `languages`, and save the choice in `onValueChange`.
 - `currency-switcher`: a searchable currency menu, a bottom sheet on phones.
