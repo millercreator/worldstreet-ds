@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "language-symbol",
+  "title": "Language symbol",
+  "description": "The mark for a language: a country flag, or a character from its own writing.",
+  "dependencies": [
+    "country-flag-icons",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/language-symbol.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { FLAGS, type Region } from \"@/components/ui/flags\";\nimport { cn } from \"@/lib/utils\";\n\ntype Language = { name: string; nativeName: string; symbol: string; region: Region; rtl?: boolean };\n\nconst LANGUAGES = {\n  en: { name: \"English\", nativeName: \"English\", symbol: \"EN\", region: \"GB\" },\n  fr: { name: \"French\", nativeName: \"Français\", symbol: \"FR\", region: \"FR\" },\n  es: { name: \"Spanish\", nativeName: \"Español\", symbol: \"ES\", region: \"ES\" },\n  pt: { name: \"Portuguese\", nativeName: \"Português\", symbol: \"PT\", region: \"PT\" },\n  de: { name: \"German\", nativeName: \"Deutsch\", symbol: \"DE\", region: \"DE\" },\n  sw: { name: \"Swahili\", nativeName: \"Kiswahili\", symbol: \"SW\", region: \"KE\" },\n  ha: { name: \"Hausa\", nativeName: \"Hausa\", symbol: \"HA\", region: \"NG\" },\n  yo: { name: \"Yoruba\", nativeName: \"Yorùbá\", symbol: \"YO\", region: \"NG\" },\n  ig: { name: \"Igbo\", nativeName: \"Igbo\", symbol: \"IG\", region: \"NG\" },\n  am: { name: \"Amharic\", nativeName: \"አማርኛ\", symbol: \"አ\", region: \"ET\" },\n  ar: { name: \"Arabic\", nativeName: \"العربية\", symbol: \"ع\", rtl: true, region: \"SA\" },\n  hi: { name: \"Hindi\", nativeName: \"हिन्दी\", symbol: \"अ\", region: \"IN\" },\n  zh: { name: \"Chinese\", nativeName: \"中文\", symbol: \"中\", region: \"CN\" },\n  ja: { name: \"Japanese\", nativeName: \"日本語\", symbol: \"あ\", region: \"JP\" },\n  ko: { name: \"Korean\", nativeName: \"한국어\", symbol: \"한\", region: \"KR\" },\n  ru: { name: \"Russian\", nativeName: \"Русский\", symbol: \"Я\", region: \"RU\" },\n} satisfies Record<string, Language>;\n\ntype LanguageCode = keyof typeof LANGUAGES;\n\nconst languageSymbolVariants = cva(\n  \"inline-grid shrink-0 place-items-center overflow-hidden bg-surface-hover text-fg select-none\",\n  {\n    variants: {\n      variant: {\n        flag: \"rounded-full\",\n        script: \"rounded-control\",\n      },\n      size: {\n        sm: \"size-control-sm type-label-sm\",\n        default: \"size-control-md type-label\",\n        lg: \"size-control-lg type-heading-4\",\n      },\n    },\n    defaultVariants: { variant: \"flag\", size: \"default\" },\n  },\n);\n\nfunction LanguageSymbol({\n  code,\n  region,\n  variant = \"flag\",\n  size,\n  className,\n  ...props\n}: React.ComponentProps<\"span\"> &\n  VariantProps<typeof languageSymbolVariants> & { code: LanguageCode; region?: Region }) {\n  const language = LANGUAGES[code];\n  const Flag = FLAGS[region ?? (language.region as Region)];\n\n  return (\n    <span\n      data-slot=\"language-symbol\"\n      role=\"img\"\n      aria-label={language.name}\n      className={cn(languageSymbolVariants({ variant, size }), className)}\n      {...props}\n    >\n      {variant === \"script\" ? (\n        <span aria-hidden lang={code}>\n          {language.symbol}\n        </span>\n      ) : (\n        <Flag aria-hidden preserveAspectRatio=\"xMidYMid slice\" className=\"size-full\" />\n      )}\n    </span>\n  );\n}\n\nexport { LANGUAGES, LanguageSymbol, languageSymbolVariants, type LanguageCode };\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "components/ui/flags.ts",
+      "content": "import { AE, AU, BR, CA, CH, CN, DE, EG, ES, ET, EU, FR, GB, GH, IN, JP, KE, KR, NG, PT, RU, SA, TZ, US, ZA } from \"country-flag-icons/react/3x2\";\n\nconst FLAGS = { AE, AU, BR, CA, CH, CN, DE, EG, ES, ET, EU, FR, GB, GH, IN, JP, KE, KR, NG, PT, RU, SA, TZ, US, ZA };\n\ntype Region = keyof typeof FLAGS;\n\nexport { FLAGS, type Region };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

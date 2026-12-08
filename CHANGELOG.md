@@ -16,6 +16,19 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 6. Add or update it: `npx shadcn@latest add @worldstreet/<name>`. Use `--overwrite` only after carrying local edits across. It also replaces the item's dependencies.
 7. Do what each **Action** says, then type-check and look at the screens at 390px and 1280px, in light and dark.
 
+## 2026-12-08
+
+### Added
+
+- `language-switcher`: a searchable language menu, a bottom sheet on phones.
+  - Action: add it to the header or settings. Pass the languages the platform really supports in `languages`, and save the choice in `onValueChange`.
+- `currency-switcher`: a searchable currency menu, a bottom sheet on phones.
+  - Action: pass the supported `currencies`, save the choice, and use `note` to say whether choosing converts money.
+- `currency-symbol`: one way to show a currency or coin (25 codes): country flags, official coin logos, or the written sign with `variant="sign"`.
+  - Action: add it where the platform lists or picks currencies, and replace emoji or hand-copied flags.
+- `language-symbol`: one way to show a language (16 codes): a country flag, or `variant="script"`. Native names are exported in `LANGUAGES`.
+  - Action: add it to language pickers with `nativeName` written beside it, since several languages share a flag. Use `region` to pick another flag.
+
 ## 2026-12-07
 
 ### Added

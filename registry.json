@@ -903,6 +903,110 @@
       ]
     },
     {
+      "name": "currency-symbol",
+      "type": "registry:ui",
+      "title": "Currency symbol",
+      "description": "The flag, coin logo or written sign for a currency, shown the same way everywhere money appears.",
+      "dependencies": ["country-flag-icons", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/currency-symbol.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/coin-logos.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/flags.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "language-symbol",
+      "type": "registry:ui",
+      "title": "Language symbol",
+      "description": "The mark for a language: a country flag, or a character from its own writing.",
+      "dependencies": ["country-flag-icons", "class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/language-symbol.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/flags.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "type": "registry:ui",
+      "title": "Language switcher",
+      "description": "A menu for choosing the language, with search and each language written in its own script.",
+      "dependencies": [
+        "radix-ui",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/language-symbol.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/language-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/preference-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "currency-switcher",
+      "type": "registry:ui",
+      "title": "Currency switcher",
+      "description": "A menu for choosing the currency amounts are shown in, with search, flags and coin logos.",
+      "dependencies": [
+        "radix-ui",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/scroll-area.json",
+        "https://worldstreet-ds.vercel.app/r/search-input.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/currency-symbol.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/currency-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/preference-switcher.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",

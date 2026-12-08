@@ -4097,6 +4097,127 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Currency symbol",
+    href: "/components/currencysymbol",
+    category: "core",
+    isNew: true,
+    registry: "currency-symbol",
+    description: "The flag, coin logo or written sign for a currency, shown the same way everywhere money appears.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/currency-symbol.tsx`,
+    dependencies: [{ name: "country-flag-icons" }, { name: "class-variance-authority" }],
+    interaction:
+      "Shows the country flag or the coin logo, and the written sign when asked or when there is neither. Screen readers hear the currency name; add aria-hidden when the name is written beside it.",
+    props: [
+      { name: "code", type: "CurrencyCode", required: true, description: "ISO code such as NGN or USD, or a coin ticker such as BTC." },
+      { name: "variant", type: '"mark" | "sign"', default: '"mark"', options: ["mark", "sign"], description: "Flag or coin logo, or the written sign." },
+      {
+        name: "size",
+        type: '"sm" | "default" | "lg"',
+        default: '"default"',
+        options: ["sm", "default", "lg"],
+        description: "Mark size: 32, 40 or 48px.",
+      },
+      { name: "className", type: "string", description: "Extra classes merged onto the root." },
+    ],
+    usage: `import { CurrencySymbol } from "@/components/ui/currency-symbol"
+
+export function Demo() {
+  return <CurrencySymbol code="NGN" />
+}`,
+  },
+  {
+    name: "Language symbol",
+    href: "/components/languagesymbol",
+    category: "core",
+    isNew: true,
+    registry: "language-symbol",
+    description: "The mark for a language: a country flag, or a character from its own writing.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/language-symbol.tsx`,
+    dependencies: [{ name: "country-flag-icons" }, { name: "class-variance-authority" }],
+    interaction:
+      "Shows a country flag, or in the script view two letters or a character from the language's writing. Screen readers hear the language name; add aria-hidden when the name is written beside it.",
+    props: [
+      { name: "code", type: "LanguageCode", required: true, description: "Language code such as en, fr or ar." },
+      { name: "variant", type: '"flag" | "script"', default: '"flag"', options: ["flag", "script"], description: "Country flag, or the writing mark." },
+      { name: "region", type: "Region", description: "Another flag for the language, such as US for English or BR for Portuguese." },
+      {
+        name: "size",
+        type: '"sm" | "default" | "lg"',
+        default: '"default"',
+        options: ["sm", "default", "lg"],
+        description: "Mark size: 32, 40 or 48px.",
+      },
+      { name: "className", type: "string", description: "Extra classes merged onto the root." },
+    ],
+    usage: `import { LanguageSymbol } from "@/components/ui/language-symbol"
+
+export function Demo() {
+  return <LanguageSymbol code="ar" />
+}`,
+  },
+  {
+    name: "Language switcher",
+    href: "/components/languageswitcher",
+    category: "core",
+    isNew: true,
+    registry: "language-switcher",
+    description: "A menu for choosing the language, with search and each language written in its own script.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/language-switcher.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }, { name: "country-flag-icons" }],
+    interaction:
+      "Opens a menu on larger screens and a bottom sheet on phones. Typing filters the list, the arrow keys move through it and Enter picks. The current choice is tinted and checked.",
+    props: [
+      { name: "value", type: 'LanguageCode', description: "The chosen code, when you control it." },
+      { name: "defaultValue", type: 'LanguageCode', default: '"en"', description: "The starting code when you do not." },
+      { name: "onValueChange", type: '(code: LanguageCode) => void', description: "Called when someone picks another one. Save it here." },
+      { name: "languages", type: 'LanguageCode[]', description: "Which languages to offer, in order. Defaults to all of them." },
+      { name: "regions", type: 'Partial<Record<LanguageCode, Region>>', description: "Another flag for a language, such as US for English." },
+      { name: "compact", type: 'boolean', default: 'false', description: "Shows only the flag or logo in the button." },
+      { name: "align", type: '"start" | "center" | "end"', default: '"end"', description: "Which edge of the button the menu lines up with." },
+      { name: "experience", type: '"app" | "website"', default: '"app"', description: "An app opens a bottom sheet on phones; a website keeps the menu." },
+      { name: "disabled", type: 'boolean', default: 'false', description: "Stops the menu opening." },
+      { name: "className", type: 'string', description: "Extra classes merged onto the button." },
+    ],
+    usage: `"use client"
+
+import { LanguageSwitcher } from "@/components/ui/language-switcher"
+
+export function Demo() {
+  return <LanguageSwitcher languages={["en", "fr", "ar"]} onValueChange={(code) => console.log(code)} />
+}`,
+  },
+  {
+    name: "Currency switcher",
+    href: "/components/currencyswitcher",
+    category: "core",
+    isNew: true,
+    registry: "currency-switcher",
+    description: "A menu for choosing the currency amounts are shown in, with search, flags and coin logos.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/currency-switcher.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }, { name: "country-flag-icons" }],
+    interaction:
+      "Opens a menu on larger screens and a bottom sheet on phones. Typing filters the list, the arrow keys move through it and Enter picks. The current choice is tinted and checked.",
+    props: [
+      { name: "value", type: 'CurrencyCode', description: "The chosen code, when you control it." },
+      { name: "defaultValue", type: 'CurrencyCode', default: '"NGN"', description: "The starting code when you do not." },
+      { name: "onValueChange", type: '(code: CurrencyCode) => void', description: "Called when someone picks another one. Save it here." },
+      { name: "currencies", type: 'CurrencyCode[]', description: "Which currencies to offer, in order. Defaults to all of them." },
+      { name: "note", type: 'ReactNode', description: "A line under the list, such as whether choosing converts money." },
+      { name: "compact", type: 'boolean', default: 'false', description: "Shows only the flag or logo in the button." },
+      { name: "align", type: '"start" | "center" | "end"', default: '"end"', description: "Which edge of the button the menu lines up with." },
+      { name: "experience", type: '"app" | "website"', default: '"app"', description: "An app opens a bottom sheet on phones; a website keeps the menu." },
+      { name: "disabled", type: 'boolean', default: 'false', description: "Stops the menu opening." },
+      { name: "className", type: 'string', description: "Extra classes merged onto the button." },
+    ],
+    usage: `"use client"
+
+import { CurrencySwitcher } from "@/components/ui/currency-switcher"
+
+export function Demo() {
+  return <CurrencySwitcher currencies={["NGN", "USD", "BTC"]} onValueChange={(code) => console.log(code)} />
+}`,
+  },
+  {
     name: "Rating",
     href: "/components/rating",
     category: "core",

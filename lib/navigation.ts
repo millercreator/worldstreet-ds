@@ -19,12 +19,12 @@ export type SectionId = (typeof SECTIONS)[number]["id"];
 const COMPONENT_GROUPS: Record<string, string[]> = {
   Actions: ["button", "splitbutton", "togglegroup"],
   Forms: ["textfield", "searchfield", "textarea", "amountinput", "numberfield", "copyfield", "checkbox", "radiogroup", "switch", "slider", "select"],
-  "Data display": ["badge", "chip", "avatar", "card", "table", "rating", "timeline", "carousel", "accordion", "aspectratio"],
+  "Data display": ["badge", "chip", "avatar", "currencysymbol", "languagesymbol", "card", "table", "rating", "timeline", "carousel", "accordion", "aspectratio"],
   Layout: ["stack", "scrollarea"],
   Navigation: ["tabs", "breadcrumb", "pagination", "navigationmenu"],
   Overlays: ["sheet", "tooltip"],
   Feedback: ["toast", "progress", "notificationbell", "emojireaction"],
-  Platform: ["platformrail", "platformswitcher"],
+  Platform: ["platformrail", "platformswitcher", "languageswitcher", "currencyswitcher"],
 };
 
 const library = components.filter((c) => !["patterns", "templates", "labs"].includes(c.category));
