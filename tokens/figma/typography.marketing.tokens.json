@@ -167,6 +167,28 @@
             "ws.leading": 80,
             "ws.step": 7
           }
+        },
+        "96": {
+          "$type": "dimension",
+          "$value": {
+            "value": 6,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ws.leading": 96,
+            "ws.step": 8
+          }
+        },
+        "120": {
+          "$type": "dimension",
+          "$value": {
+            "value": 7.5,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ws.leading": 120,
+            "ws.step": 9
+          }
         }
       },
       "weight": {

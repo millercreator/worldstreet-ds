@@ -5522,6 +5522,66 @@ export function Demo() {
 }`,
   },
   {
+    name: "Hero banners",
+    href: "/patterns/hero-banner-01",
+    category: "patterns",
+    isNew: true,
+    registry: "hero-banner-01",
+    description: "Large store banners in bold and calm styles for deals, sales, products, categories and sellers, with a carousel.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/hero-banner-01`,
+    dependencies: [{ name: "@worldstreet/icons" }],
+    interaction:
+      "Fifteen banners that stack to one column in narrow spaces. Bold ones take a tone, a solid fill paired with readable text. Wide layouts follow thirds, and an image position keeps the subject in view when cropped. The offer code copies on press, the countdown switches to an ended message at zero, and Add to cart shows adding, added and failed. The carousel has dots, arrows and pause.",
+    props: [
+      { name: "OfferBanner", type: "title, figure, body, action, code, terms, images, tone", description: "A discount with a code. The first of three images is large." },
+      { name: "PhotoBanner", type: "eyebrow, title, body, action, image", description: "A full photo campaign." },
+      { name: "CollectionBanner", type: "title, body, action, images, perk", description: "A mosaic of up to five images. The first is large." },
+      { name: "CountdownBanner", type: "title, body, action, endsAt, endedTitle, endedAction", description: "A sale that ends at endsAt." },
+      { name: "SpotlightBanner", type: "title, image, price, originalPrice, currency, locale, details, onAddToCart", description: "One product. Reject onAddToCart to show the failure." },
+      { name: "CategoryBanner", type: "title, action, categories", description: "The first category is featured, the next three are listed." },
+      { name: "SellerBanner", type: "title, action, image, benefits", description: "Why sell here." },
+      { name: "SplitBanner", type: "items", description: "A lead campaign at two thirds and a second at one third." },
+      { name: "DealBanner", type: "eyebrow, title, figure, body, action, terms, images, tone", description: "A huge number with cut-out products." },
+      { name: "EventBanner", type: "label, date, body, action, images, tone", description: "A named sale day." },
+      { name: "PriceBanner", type: "name, price, originalPrice, perk, action, terms, image, tone", description: "A price in large type." },
+      { name: "ShowcaseBanner", type: "title, highlight, sticker, action, images, decor, tone", description: "A department or brand week." },
+      { name: "CampaignBanner", type: "title, figure, body, action, image, tone", description: "A photo in a circle on a solid fill." },
+      { name: "ProductGridBanner", type: "title, figure, code, terms, images, tone", description: "One code across three products." },
+      { name: "PromoCards", type: "items", description: "Small bright offers. The first is featured." },
+      { name: "BannerCarousel", type: "children, label, interval", description: "Rotates any banners, every 6000ms by default." },
+    ],
+    usage: `import { OfferBanner } from "@/components/patterns/hero-banner-01/hero-banners"
+import { OFFER } from "@/components/patterns/hero-banner-01/hero-banner-01-data"
+
+export function Demo() {
+  return <OfferBanner {...OFFER} />
+}`,
+  },
+  {
+    name: "Strip banners",
+    href: "/patterns/strip-banner-01",
+    category: "patterns",
+    isNew: true,
+    registry: "strip-banner-01",
+    description: "Slim banners for promotions, codes, notices, free delivery and carts left behind.",
+    source: `${REGISTRY_HOMEPAGE}/tree/main/components/patterns/strip-banner-01`,
+    dependencies: [{ name: "@worldstreet/icons" }],
+    interaction:
+      "Five slim banners. A promotion is one link, a code copies on press, a notice can be dismissed and free delivery progress fills as the basket grows.",
+    props: [
+      { name: "PromoStrip", type: "title, tagline, href, art, platform", description: "Cross-promotion. platform picks the brand color." },
+      { name: "CodeStrip", type: "title, terms, code", description: "A standing offer." },
+      { name: "NoticeStrip", type: "message, action, tone, onDismiss", description: "Info or warning news." },
+      { name: "DeliveryStrip", type: "subtotal, threshold, action, currency, locale", description: "Progress to free delivery." },
+      { name: "CartStrip", type: "count, total, images, action, currency, locale", description: "Items left in the cart." },
+    ],
+    usage: `import { DeliveryStrip } from "@/components/patterns/strip-banner-01/strip-banners"
+
+export function Demo() {
+  return <DeliveryStrip subtotal={20500} threshold={25000} currency="NGN" locale="en-NG" action={{ label: "Keep shopping", href: "/" }} />
+}`,
+  },
+  {
     name: "Flash deals",
     href: "/patterns/flash-deals-01",
     category: "patterns",

@@ -30,6 +30,12 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Added
 
+- `foundation`: two larger type sizes, `text-96` and `text-120`, the next steps of the 1.25 scale. They are for campaign figures such as a discount.
+  - Action: re-add the foundation before using `hero-banner-01`. Don't use these sizes for page headings.
+- `hero-banner-01`: fifteen store banners and a carousel. Bold solid-color ones (big deal, sale day, price leader, showcase, campaign, code across products, promo cards) sit beside calmer ones (offer with code, photo, collection, countdown, product spotlight, categories, seller sign-up, lead and second campaign).
+  - Action: add it, then pick the banners the store needs and replace the sample copy, prices, terms and photos with real ones.
+- `strip-banner-01`: five slim banners (cross-promotion, offer code, notice, free delivery progress, cart reminder).
+  - Action: add it and pass real basket numbers. Don't show a code or deadline the platform does not honour.
 - `region-switcher`: one button for location, language and currency.
   - Action: use it where the three would sit side by side, and pass `sections` if the platform only needs some.
 - `location-switcher`: a searchable country and area menu, with states for Nigeria, Ghana, Kenya and South Africa and an optional current location lookup.

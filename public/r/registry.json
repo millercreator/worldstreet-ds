@@ -1711,6 +1711,101 @@
       ]
     },
     {
+      "name": "hero-banner-01",
+      "type": "registry:block",
+      "title": "Hero banners",
+      "description": "Large store banners in bold and calm styles for deals, sales, products, categories and sellers, with a carousel.",
+      "categories": [
+        "patterns",
+        "ecommerce",
+        "promotion"
+      ],
+      "dependencies": [
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/hero-banner-01/banner-base.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/hero-banner-01/banner-base.tsx"
+        },
+        {
+          "path": "components/patterns/hero-banner-01/bold-banners.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/hero-banner-01/bold-banners.tsx"
+        },
+        {
+          "path": "components/patterns/hero-banner-01/hero-banners.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/hero-banner-01/hero-banners.tsx"
+        },
+        {
+          "path": "components/patterns/hero-banner-01/banner-carousel.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/hero-banner-01/banner-carousel.tsx"
+        },
+        {
+          "path": "components/patterns/hero-banner-01/hero-banner-01-data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/hero-banner-01/hero-banner-01-data.ts"
+        },
+        {
+          "path": "components/patterns/hero-banner-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/banners/page.tsx"
+        },
+        {
+          "path": "components/ui/code-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "strip-banner-01",
+      "type": "registry:block",
+      "title": "Strip banners",
+      "description": "Slim banners for promotions, codes, notices, free delivery and carts left behind.",
+      "categories": [
+        "patterns",
+        "ecommerce",
+        "promotion"
+      ],
+      "dependencies": [
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/strip-banner-01/strip-banners.tsx",
+          "type": "registry:component",
+          "target": "@components/patterns/strip-banner-01/strip-banners.tsx"
+        },
+        {
+          "path": "components/patterns/strip-banner-01/strip-banner-01-data.ts",
+          "type": "registry:lib",
+          "target": "@components/patterns/strip-banner-01/strip-banner-01-data.ts"
+        },
+        {
+          "path": "components/patterns/strip-banner-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/strip-banners/page.tsx"
+        },
+        {
+          "path": "components/ui/code-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "flash-deals-01",
       "type": "registry:block",
       "title": "Flash deals",

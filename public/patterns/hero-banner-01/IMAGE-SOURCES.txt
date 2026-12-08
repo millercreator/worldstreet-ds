@@ -1,0 +1,21 @@
+CC0 (public domain) photos, found through the Openverse API (api.openverse.org), cropped and converted to WebP.
+
+app.webp       Bruce Mars      https://stocksnap.io/photo/woman-mobile-Q93BUD2Z3Z
+cuff.webp      Marvin Meyer    https://stocksnap.io/photo/hand-watch-Y2NF162MKJ
+friends.webp   Katie Treadway  https://stocksnap.io/photo/people-girls-TA9XFIS7T4
+listen.webp    Burst           https://stocksnap.io/photo/woman-headphones-NOLZXJLYKF
+preloved.webp  Burst           https://stocksnap.io/photo/woman-shop-E1KVAKFMUK
+street.webp    JESHOOTS.com    https://stocksnap.io/photo/headphones-music-UXKE7VWPCY
+style.webp     Freestocks.org  https://stocksnap.io/photo/people-woman-AOOC3CJARN
+wrist.webp     rawpixel        https://www.rawpixel.com/image/3284572/free-photo-image-fashion-watch-cc0
+
+Public domain cut-outs from Wikimedia Commons, trimmed and converted to WebP (white backgrounds removed where there was one).
+They show real products: use them as placeholders only.
+
+cut-armchair.webp    Hallwyl Museum    https://commons.wikimedia.org/wiki/File:L%C3%A4nstol_av_berg%C3%A8re-typ,_1700-talets_mitt_-_Hallwylska_museet_-_110047.tif
+cut-controller.webp  Evan-Amos         https://commons.wikimedia.org/wiki/File:Xbox-360-Wireless-Controller-White.png
+cut-handheld.webp    Evan-Amos         https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Advance-Purple-FL.png
+cut-pocket.webp      Evan-Amos         https://commons.wikimedia.org/wiki/File:Game-Boy-Pocket-FL.png
+cut-watch.webp       Simon Le Bon, Pittigrilli  https://commons.wikimedia.org/wiki/File:Casio_G-Shock_DW-5600E_wristwatch.jpg
+
+cut-headphones.webp is public/templates/ecommerce-01/headphones.webp with its white background removed.

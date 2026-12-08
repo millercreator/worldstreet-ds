@@ -190,12 +190,12 @@ WorldStreet uses an 8px layout and spacing grid, so every line height is a multi
 
 Sizes follow one rule: start at 16px, multiply by 1.25 (a major third) per step, round to the nearest 4px. **14px is the one exception**, for labels, inputs and table cells where 16px is too big. Its 20px line height keeps it on the grid.
 
-| Step | -1 | exception | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 16 × 1.25ⁿ | 12.8 | | 16 | 20 | 25 | 31.25 | 39.06 | 48.83 | 61.04 | 76.29 |
-| Size (px) | 12 | **14** | 16 | 20 | 24 | 32 | 40 | 48 | 60 | 76 |
-| Line height (px) | 16 | 20 | 24 | 28 | 32 | 40 | 48 | 56 | 64 | 80 |
-| Utility | `text-12` | `text-14` | `text-16` | `text-20` | `text-24` | `text-32` | `text-40` | `text-48` | `text-60` | `text-76` |
+| Step | -1 | exception | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |---|---|
+| 16 × 1.25ⁿ | 12.8 | | 16 | 20 | 25 | 31.25 | 39.06 | 48.83 | 61.04 | 76.29 | 95.37 | 119.21 |
+| Size (px) | 12 | **14** | 16 | 20 | 24 | 32 | 40 | 48 | 60 | 76 | 96 | 120 |
+| Line height (px) | 16 | 20 | 24 | 28 | 32 | 40 | 48 | 56 | 64 | 80 | 96 | 120 |
+| Utility | `text-12` | `text-14` | `text-16` | `text-20` | `text-24` | `text-32` | `text-40` | `text-48` | `text-60` | `text-76` | `text-96` | `text-120` |
 
 Exceptions are listed in `$extensions["ws.type"].scale.exceptions` with a reason. The build rejects any other size.
 
@@ -210,7 +210,7 @@ The JSON has two tiers:
 
 | Primitive | Values | Utilities |
 | --- | --- | --- |
-| Size | 12, 14, 16, 20, 24, 32, 40, 48, 60, 76 (px at default zoom, stored in rem) | `text-16` |
+| Size | 12, 14, 16, 20, 24, 32, 40, 48, 60, 76, 96, 120 (px at default zoom, stored in rem). 96 and 120 are for campaign figures only | `text-16` |
 | Weight | `light` 300, `normal` 400, `medium` 500, `semibold` 600. Nothing above semibold. | `font-medium` |
 | Line height | Each size has its own grid line height (table above). `leading-none` for single-line figures; spacing steps (`leading-6` = 24px) when you need another multiple of 4. | `leading-6` |
 | Tracking | `tighter` -0.04em, `tight` -0.02em, `snug` -0.01em, `normal` 0, `wide` 0.02em, `wider` 0.08em | `tracking-wide` |
