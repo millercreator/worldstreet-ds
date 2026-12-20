@@ -130,7 +130,7 @@ export default function SidebarDemo() {
         <SidebarTrigger />
         <h3 className="type-heading-4 text-fg">{current}</h3>
         <p className="type-body-sm text-fg-muted">
-          Rows are 40px tall with rounded-control corners. The current row has a gray fill and a filled icon. Transactions opens a sub-list. Close the sidebar and the icons stay.
+          Rows are 40px tall with rounded-control corners. The current row has a clear brand tint and a filled icon. Transactions opens a sub-list. Close the sidebar and the icons stay.
         </p>
       </SidebarInset>
     </SidebarProvider>

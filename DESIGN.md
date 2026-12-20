@@ -111,7 +111,7 @@ Glass is for the layer that floats over content, as on iOS: bars, menus, popover
 - Each level of grouping has at least 1.5 times the gap of the level inside it.
 - Controls use `h-control-*` and `size-control-*`. Targets are at least 24px, 44px on touch.
 - Radius uses the roles: `rounded-pill` for labelled buttons and chips, `rounded-control` for fields and icon buttons, `rounded-panel`, `rounded-card`, `rounded-dialog`.
-- Sidebar nav rows are `rounded-control`, 40px tall (`h-control-md`), with 12px sides, a 12px gap, a 24px icon and `type-label` text. They are `text-fg-muted`, go to `surface-hover` on hover, and the current row is `surface-default` with `text-fg` and a filled icon that pops once. An icon with a mark inside, such as `BadgeCheckIcon` or `SettingsIcon`, stays duotone. Use `Sidebar`; don't restyle a row as a pill.
+- Sidebar nav rows are `rounded-control`, 40px tall (`h-control-md`), with 12px sides, a 12px gap, a 24px icon and `type-label` text. They are `text-fg-muted`, go to `surface-hover` on hover, and the current row is a 25% mix of the brand (`bg-brand-solid/25`) with `text-brand-text` for both its label and its filled icon, which pops once. An icon with a mark inside, such as `BadgeCheckIcon` or `SettingsIcon`, stays duotone. Use `Sidebar`; don't restyle a row as a pill.
 
 ## Icons
 
