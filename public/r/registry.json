@@ -609,7 +609,8 @@
         "https://worldstreet-ds.vercel.app/r/foundation.json",
         "https://worldstreet-ds.vercel.app/r/badge.json",
         "https://worldstreet-ds.vercel.app/r/button.json",
-        "https://worldstreet-ds.vercel.app/r/sheet.json"
+        "https://worldstreet-ds.vercel.app/r/sheet.json",
+        "https://worldstreet-ds.vercel.app/r/tooltip.json"
       ],
       "files": [
         {

@@ -6,6 +6,7 @@ import { Slot } from "radix-ui";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useIsMobile } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ type SidebarContextProps = {
 };
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null);
+const IconOnlyContext = React.createContext(false);
 
 function useSidebar() {
   const context = React.useContext(SidebarContext);
@@ -122,7 +124,9 @@ function Sidebar({
       )}
       {...props}
     >
-      <div className={cn("flex h-full flex-col", icon ? "w-full" : "w-64")}>{children}</div>
+      <IconOnlyContext.Provider value={iconOnly}>
+        <div className={cn("flex h-full flex-col", icon ? "w-full" : "w-64")}>{children}</div>
+      </IconOnlyContext.Provider>
     </aside>
   );
 }
@@ -203,24 +207,36 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 
 const rowClass =
   "press flex h-control-md w-full min-w-0 shrink-0 cursor-pointer items-center gap-stack-sm rounded-control px-3 text-left type-label text-fg-muted transition-[color,background-color,scale] select-none hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled aria-disabled:pointer-events-none aria-disabled:opacity-disabled motion-reduce:transition-none data-[active=true]:bg-surface-default data-[active=true]:text-fg data-[active=true]:[&_svg]:animate-pop [&>span:first-of-type]:truncate group-data-[icon-only=true]/sidebar:[&>span:first-of-type]:sr-only group-data-[icon-only=true]/sidebar:[&>[data-slot=sidebar-menu-badge]]:hidden group-data-[icon-only=true]/sidebar:[&>svg:not(:first-child)]:hidden [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-md";
-  "press flex h-control-md w-full min-w-0 shrink-0 cursor-pointer items-center gap-icon-gap rounded-control px-control-x-sm text-left type-body text-fg-muted transition-[color,background-color,scale] select-none hover:bg-surface-hover hover:text-fg disabled:pointer-events-none disabled:opacity-disabled aria-disabled:pointer-events-none aria-disabled:opacity-disabled motion-reduce:transition-none data-[active=true]:bg-surface-strong data-[active=true]:font-semibold data-[active=true]:text-fg [&>span:last-child]:truncate [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-md";
 
 function SidebarMenuButton({
   asChild = false,
   isActive = false,
+  tooltip,
   className,
   ...props
-}: React.ComponentProps<"button"> & { asChild?: boolean; isActive?: boolean }) {
+}: React.ComponentProps<"button"> & { asChild?: boolean; isActive?: boolean; tooltip?: string }) {
   const Comp = asChild ? Slot.Root : "button";
+  const iconOnly = React.useContext(IconOnlyContext);
 
-  return (
+  const row = (
     <Comp
       data-slot="sidebar-menu-button"
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
-      className={cn(rowClass, "", className)}
+      className={cn(rowClass, className)}
       {...props}
     />
+  );
+
+  if (!tooltip) return row;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{row}</TooltipTrigger>
+      <TooltipContent side="right" hidden={!iconOnly}>
+        {tooltip}
+      </TooltipContent>
+    </Tooltip>
   );
 }
 

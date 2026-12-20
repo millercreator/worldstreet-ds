@@ -3106,7 +3106,7 @@ export function Demo() {
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/sidebar.tsx`,
     dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
-      "Rows are 40px tall with rounded-control corners, a 24px icon and 14px medium text. The current row has a gray fill and a filled icon that pops once; the others turn gray on hover and press down. Group labels sit above their rows, and a badge sits at the end of a row. The trigger closes and opens the sidebar. With the icon variant, closing leaves a rail of icons and the labels stay available to screen readers. Below 768px the sidebar opens in a sheet from the left instead.",
+      "Rows are 40px tall with rounded-control corners, a 24px icon and 14px medium text. The current row has a gray fill and a filled icon that pops once; the others turn gray on hover and press down. Group labels sit above their rows, and a badge sits at the end of a row. The trigger closes and opens the sidebar. With the icon variant, closing leaves a rail of icons and each icon shows its label in a tooltip on hover or focus, and the labels stay available to screen readers. Below 768px the sidebar opens in a sheet from the left instead.",
     props: [
       {
         name: "SidebarProvider open",
@@ -3144,6 +3144,11 @@ export function Demo() {
         type: "boolean",
         default: "false",
         description: "On rows and labels, renders your link or heading instead of a button.",
+      },
+      {
+        name: "SidebarMenuButton tooltip",
+        type: "string",
+        description: "A label shown to the right of the row on hover or focus, only while the sidebar is a rail of icons.",
       },
     ],
     usage: `import {

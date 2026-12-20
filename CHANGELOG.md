@@ -20,7 +20,7 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Added
 
-- `sidebar`: a navigation sidebar with grouped rows, a count on a row, a sheet below 768px, and a `collapsible="icon"` variant that keeps the icons when it is closed. Rows are `rounded-control`, 40px tall, with a 24px icon, 14px medium text, and a gray fill and filled icon on the current row.
+- `sidebar`: a navigation sidebar with grouped rows, a count on a row, a sheet below 768px, and a `collapsible="icon"` variant that keeps the icons when it is closed and shows each label in a tooltip on hover. Rows are `rounded-control`, 40px tall, with a 24px icon, 14px medium text, and a gray fill and filled icon on the current row.
   - Action: use it for any sidebar nav. If the platform has its own sidebar rows, change them to `rounded-control` to match.
 
 ### Changed

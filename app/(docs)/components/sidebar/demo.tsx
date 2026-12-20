@@ -68,7 +68,7 @@ export default function SidebarDemo() {
     return (
       <SidebarMenuItem key={name}>
         <SidebarMenuButton
-          title={name}
+          tooltip={name}
           isActive={active && !subs}
           aria-expanded={subs ? showSub : undefined}
           onClick={() => (subs ? setExpanded((v) => !v) : setCurrent(name))}
