@@ -221,6 +221,16 @@ function contrastChecks() {
         results.push({ theme: `${platform} ${mode}`, pair: `${fg} on ${bg}`, ratio, min, pass: ratio >= min });
       };
       for (const bg of ["bg-canvas", "surface-default", "surface-elevated", "brand-bg-subtle"]) test("brand-text", bg, 4.5);
+      // the current sidebar row is bg-brand-solid/25 over the page: its text reads on the tint and the tint shows without an edge
+      const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const [brand, page] = [rgb(mixHex(t["brand-solid"])), rgb(mixHex(t["bg-canvas"]))];
+      const tint = `#${brand.map((c, i) => Math.round(c * 0.25 + page[i] * 0.75).toString(16).padStart(2, "0")).join("")}`;
+      for (const [pair, ratio, min] of [
+        ["brand-text on the sidebar tint", contrast(mixHex(t["brand-text"]), tint), 4.5],
+        ["text-primary on the sidebar tint", contrast(mixHex(t["text-primary"]), tint), 4.5],
+        ["the sidebar tint on bg-canvas", contrast(tint, mixHex(t["bg-canvas"])), 1.1],
+      ])
+        results.push({ theme: `${platform} ${mode}`, pair, ratio, min, pass: ratio >= min });
       test("brand-on-solid", "brand-solid", 4.5);
       test("brand-on-solid", "brand-solid-hover", 4.5);
       for (const bg of ["bg-canvas", "surface-default", "surface-elevated"]) test("focus-ring", bg, 3);
