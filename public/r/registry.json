@@ -600,16 +600,25 @@
       ]
     },
     {
-      "name": "split-button",
+      "name": "sidebar",
       "type": "registry:ui",
-      "title": "Split Button",
-      "description": "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
-      "dependencies": ["radix-ui", "class-variance-authority"],
-      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/button.json"],
+      "title": "Sidebar",
+      "description": "A navigation sidebar with grouped rows, a current-row fill and a sheet on small screens.",
+      "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
+      "registryDependencies": [
+        "https://worldstreet-ds.vercel.app/r/foundation.json",
+        "https://worldstreet-ds.vercel.app/r/badge.json",
+        "https://worldstreet-ds.vercel.app/r/button.json",
+        "https://worldstreet-ds.vercel.app/r/sheet.json"
+      ],
       "files": [
         {
-          "path": "components/ui/split-button.tsx",
+          "path": "components/ui/sidebar.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "lib/use-media-query.ts",
+          "type": "registry:lib"
         }
       ]
     },

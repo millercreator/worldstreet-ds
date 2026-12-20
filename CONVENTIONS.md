@@ -60,7 +60,7 @@ Icons:
 
 Shape:
 
-- Buttons with a label, default tabs and segmented controls are pills (`rounded-pill`). Icon buttons, inputs, selects and textareas are `rounded-control`. Line tabs have no radius.
+- Buttons with a label, default tabs and segmented controls are pills (`rounded-pill`). Icon buttons, inputs, selects, textareas and sidebar nav rows are `rounded-control`. Line tabs have no radius.
 - Menus and popovers are `rounded-panel`, cards `rounded-card`, dialogs and sheets `rounded-dialog`.
 - A child in its parent's corner gets the outer radius minus the inset, never under 4px.
 

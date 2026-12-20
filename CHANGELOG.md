@@ -16,6 +16,23 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 6. Add or update it: `npx shadcn@latest add @worldstreet/<name>`. Use `--overwrite` only after carrying local edits across. It also replaces the item's dependencies.
 7. Do what each **Action** says, then type-check and look at the screens at 390px and 1280px, in light and dark.
 
+## 2026-12-20
+
+### Added
+
+- `sidebar`: a navigation sidebar with grouped rows, a count on a row, a sheet below 768px, and a `collapsible="icon"` variant that keeps the icons when it is closed. Rows are `rounded-control`, 40px tall, with a 24px icon, 14px medium text, and a gray fill and filled icon on the current row.
+  - Action: use it for any sidebar nav. If the platform has its own sidebar rows, change them to `rounded-control` to match.
+
+### Changed
+
+- `platform-rail`, `platform-switcher`: moved to Labs in the docs. The items and their code are unchanged.
+  - Action: none.
+
+### Removed
+
+- `split-button`: deleted from the library.
+  - Action: if the platform uses it, keep its local copy or replace it with a `button` next to a menu trigger.
+
 ## 2026-12-08
 
 ### Breaking

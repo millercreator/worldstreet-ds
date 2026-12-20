@@ -3097,69 +3097,98 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
-    name: "Split Button",
-    href: "/components/splitbutton",
+    name: "Sidebar",
+    href: "/components/sidebar",
     category: "core",
     isNew: true,
-    registry: "split-button",
-    description:
-      "A button with a direct action and a separate trigger that opens a menu, popover or dialog.",
-    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/split-button.tsx`,
-    dependencies: [{ name: "radix-ui" }, { name: "class-variance-authority" }],
+    registry: "sidebar",
+    description: "A navigation sidebar with grouped rows and a gray fill on the current row.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/sidebar.tsx`,
+    dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
-      "Click the wide part to run the action straight away. Click the square part to open more choices, like a size or quantity. Each part takes focus on its own, so Tab moves from the action to the trigger.",
+      "Rows are 40px tall with rounded-control corners, a 24px icon and 14px medium text. The current row has a gray fill and a filled icon that pops once; the others turn gray on hover and press down. Group labels sit above their rows, and a badge sits at the end of a row. The trigger closes and opens the sidebar. With the icon variant, closing leaves a rail of icons and the labels stay available to screen readers. Below 768px the sidebar opens in a sheet from the left instead.",
     props: [
       {
-        name: "variant",
-        type: '"default" | "inverse" | "secondary" | "outline" | "ghost" | "destructive"',
-        default: '"default"',
-        options: ["default", "inverse", "secondary", "outline", "ghost", "destructive"],
-        description: "Visual style, shared by both parts. Same styles as Button; inverse is the neutral accent.",
+        name: "SidebarProvider open",
+        type: "boolean",
+        description: "Controlled open state; pair it with onOpenChange. Save it to the person's account if it should persist.",
       },
       {
-        name: "size",
-        type: '"sm" | "default" | "lg"',
-        default: '"default"',
-        options: ["sm", "default", "lg"],
-        description: "Height of both parts: 32, 40 or 48px. The trigger stays square at the same height.",
+        name: "SidebarProvider defaultOpen",
+        type: "boolean",
+        default: "true",
+        description: "Starts open or hidden when you don't control it.",
+      },
+      {
+        name: "Sidebar side",
+        type: '"left" | "right"',
+        default: '"left"',
+        options: ["left", "right"],
+        description: "Which edge it sits on, and which edge the sheet opens from.",
+      },
+      {
+        name: "Sidebar collapsible",
+        type: '"offcanvas" | "icon" | "none"',
+        default: '"offcanvas"',
+        options: ["offcanvas", "icon", "none"],
+        description: "What closing does. offcanvas hides the sidebar, icon shrinks it to a 64px rail that keeps the icons, and none keeps it always visible. Style header and footer content for the rail with group-data-[icon-only=true]/sidebar:hidden.",
+      },
+      {
+        name: "SidebarMenuButton isActive",
+        type: "boolean",
+        default: "false",
+        description: "Marks the current row with the gray fill and aria-current. Set data-filled on its icon, except for icons with a mark inside, such as BadgeCheckIcon and SettingsIcon.",
       },
       {
         name: "asChild",
         type: "boolean",
         default: "false",
-        description:
-          "On SplitButtonTrigger, renders your menu, popover or dialog trigger with the split styles. On SplitButtonAction, renders a link instead of a button.",
-      },
-      {
-        name: "aria-label",
-        type: "string",
-        description:
-          "Names the group for screen readers. Give the trigger its own label too, since it often shows only an icon.",
+        description: "On rows and labels, renders your link or heading instead of a button.",
       },
     ],
-    usage: `import { DropdownMenu } from "radix-ui"
-import { BadgeCheckIcon, PlusIcon, ShoppingCartIcon, SmartphoneIcon } from "@worldstreet/icons";
-import { SplitButton, SplitButtonAction, SplitButtonTrigger } from "@/components/ui/split-button"
+    usage: `import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+import { HomeIcon } from "@worldstreet/icons"
 
 export function Demo() {
   return (
-    <SplitButton aria-label="Add to cart">
-      <SplitButtonAction onClick={addToCart}>
-        <ShoppingCartIcon aria-hidden />
-        Add to cart
-      </SplitButtonAction>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger asChild>
-          <SplitButtonTrigger aria-label="Choose size">
-            <PlusIcon aria-hidden />
-          </SplitButtonTrigger>
-        </DropdownMenu.Trigger>
-        {/* menu content */}
-      </DropdownMenu.Root>
-    </SplitButton>
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent aria-label="Main">
+          <SidebarGroup>
+            <SidebarGroupLabel>Money</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive>
+                  <a href="/">
+                    <HomeIcon data-filled />
+                    <span>Home</span>
+                    <SidebarMenuBadge>New</SidebarMenuBadge>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <SidebarTrigger />
+      </SidebarInset>
+    </SidebarProvider>
   )
 }`,
-    credits: ["Built on the WorldStreet Button"],
+    credits: ["Built on the shadcn/ui Sidebar"],
   },
   {
     name: "Stack",
@@ -4542,7 +4571,7 @@ export function Demo() {
   {
     name: "Platform Rail",
     href: "/components/platformrail",
-    category: "core",
+    category: "labs",
     isNew: true,
     registry: "platform-rail",
     description: "An app frame with a strip of favorite WorldStreet platforms beside a rounded page.",
@@ -4632,7 +4661,7 @@ export function Demo() {
   {
     name: "Platform Switcher",
     href: "/components/platformswitcher",
-    category: "core",
+    category: "labs",
     isNew: true,
     registry: "platform-switcher",
     description: "A menu of every WorldStreet platform, so people can switch between them in the same window.",

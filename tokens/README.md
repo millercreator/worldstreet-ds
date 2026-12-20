@@ -599,7 +599,7 @@ These pairs are part of the checks, so a change to a role that breaks one fails 
 - Don't write `50%`, `999px` or `9999px` for a pill, in classes or in `style={{ borderRadius }}`. ESLint flags them.
 - Don't use arbitrary radii (`rounded-[14px]`). Container-relative values (`rounded-[2.4cqw]`) are fine.
 - Don't copy a Tailwind radius from elsewhere by name: `rounded-lg` and `rounded-xl` mean different values here.
-- Don't mix `rounded-pill` with a smaller corner on the same element (`rounded-pill rounded-r-sm`). The pill radius is infinite, so the browser scales every corner down and the smaller corners turn square. For a half-pill, set the round side to half the height (`rounded-l-xl` on a 40px control) and the other side to its own step, as `SplitButton` does.
+- Don't mix `rounded-pill` with a smaller corner on the same element (`rounded-pill rounded-r-sm`). The pill radius is infinite, so the browser scales every corner down and the smaller corners turn square. For a half-pill, set the round side to half the height (`rounded-l-xl` on a 40px control) and the other side to its own step.
 
 ### Figma
 

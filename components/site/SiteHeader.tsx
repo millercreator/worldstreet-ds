@@ -16,11 +16,12 @@ import {
 } from "@worldstreet/icons";
 import { openCommandMenu, preloadCommandMenu } from "@/components/CommandMenuTrigger";
 import PlatformThemeSelect from "@/components/site/PlatformThemeSelect";
-import { navLinkClass, SideNavLinks } from "@/components/site/SideNav";
+import { SideNavLinks } from "@/components/site/SideNav";
 import { SkipLink } from "@/components/SkipLink";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { activeComponent } from "@/lib/components";
 import { foundations } from "@/lib/foundations";
@@ -47,12 +48,14 @@ export default function SiteHeader({ className }: { className?: string }) {
       const current = s.id === section?.id;
       const Icon = SECTION_ICONS[s.id];
       return (
-        <li key={s.id} className="flex flex-col">
-          <Link href={s.href} onClick={onNavigate} aria-current={current ? "true" : undefined} className={navLinkClass(current)}>
-            <Icon data-filled={current || undefined} className={cn("size-icon-sm", iconClass)} />
-            {s.label}
-          </Link>
-        </li>
+        <SidebarMenuItem key={s.id}>
+          <SidebarMenuButton asChild isActive={current}>
+            <Link href={s.href} onClick={onNavigate}>
+              <Icon data-filled={current || undefined} className={cn("size-icon-md", iconClass)} />
+              {s.label}
+            </Link>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
       );
     });
 
@@ -72,7 +75,7 @@ export default function SiteHeader({ className }: { className?: string }) {
             </SheetHeader>
             <ScrollArea className={cn("flex-1", thinScrollbar)} viewportClassName="px-2 pb-stack-md">
               <nav aria-label="Sections">
-                <ul className="flex flex-col gap-1 p-2">{sections("", () => setOpen(false))}</ul>
+                <SidebarMenu className="p-2">{sections("", () => setOpen(false))}</SidebarMenu>
               </nav>
               <SideNavLinks onNavigate={() => setOpen(false)} />
             </ScrollArea>
@@ -87,7 +90,7 @@ export default function SiteHeader({ className }: { className?: string }) {
         <span className="min-w-0 flex-1 truncate type-label text-fg-muted lg:hidden">{page}</span>
 
         <nav aria-label="Main" className="ml-stack-md hidden flex-1 lg:block">
-          <ul className="flex gap-1">{sections("hidden xl:block")}</ul>
+          <SidebarMenu className="flex-row gap-1">{sections("hidden xl:block")}</SidebarMenu>
         </nav>
 
         <PlatformThemeSelect />
