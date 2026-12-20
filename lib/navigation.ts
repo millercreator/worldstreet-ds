@@ -24,6 +24,7 @@ const COMPONENT_GROUPS: Record<string, string[]> = {
   Navigation: ["sidebar", "tabs", "breadcrumb", "pagination", "navigationmenu"],
   Overlays: ["sheet", "tooltip"],
   Feedback: ["toast", "progress", "notificationbell", "emojireaction"],
+  Charts: ["areachart", "barchart", "linechart", "combochart", "donutchart", "sparkchart", "barlist", "categorybar", "progressbar", "progresscircle", "tracker"],
   Platform: ["languageswitcher", "currencyswitcher", "locationswitcher", "regionswitcher"],
 };
 

@@ -3097,12 +3097,714 @@ export function Demo() {
     credits: ["Restyled from shadcn/ui"],
   },
   {
+    name: "Area Chart",
+    href: "/components/areachart",
+    category: "core",
+    isNew: true,
+    registry: "area-chart",
+    description: "A filled line chart that shows how values change over time, one area per category.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/area-chart.tsx`,
+    dependencies: [{ name: "recharts" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "Hover or focus the chart to read every category at that point in a tooltip. Click a legend item to focus one category, and click again to bring the others back. Stacked and percent types add the categories together.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per point on the horizontal axis. Required.",
+      },
+      {
+        name: "index",
+        type: "string",
+        description: "The key in each data object that holds the horizontal axis value. Required.",
+      },
+      {
+        name: "categories",
+        type: "string[]",
+        description: "The keys to plot, one area each. Required.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        default: "chart-1 to chart-6",
+        description: "Chart color tokens, in the order of categories.",
+      },
+      {
+        name: "type",
+        type: "\"default\" | \"stacked\" | \"percent\"",
+        default: "\"default\"",
+        description: "stacked adds the areas together; percent shows each as a share of the total.",
+      },
+      {
+        name: "fill",
+        type: "\"gradient\" | \"solid\" | \"none\"",
+        default: "\"gradient\"",
+        description: "How the area under each line is painted.",
+      },
+      {
+        name: "valueFormatter",
+        type: "(value: number) => string",
+        description: "Formats values on the axis and in the tooltip.",
+      },
+      {
+        name: "showLegend",
+        type: "boolean",
+        default: "true",
+        description: "Shows the legend above the chart.",
+      },
+      {
+        name: "showTooltip",
+        type: "boolean",
+        default: "true",
+        description: "Shows the tooltip on hover.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value) => void",
+        description: "Makes points and legend items clickable and reports the choice.",
+      },
+    ],
+    usage: `import { AreaChart } from "@/components/ui/area-chart"
+
+const data = [
+  { month: "Jan", Deposits: 2890 },
+  { month: "Feb", Deposits: 2756 },
+]
+
+export function Demo() {
+  return (
+    <AreaChart
+      className="h-72"
+      data={data}
+      index="month"
+      categories={["Deposits"]}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Bar Chart",
+    href: "/components/barchart",
+    category: "core",
+    isNew: true,
+    registry: "bar-chart",
+    description: "A chart of bars that compares values across categories, vertical or horizontal.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/bar-chart.tsx`,
+    dependencies: [{ name: "recharts" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "Hover or focus a bar to read its values in a tooltip. Click a legend item to focus one category. Bars sit side by side, stack, or fill to 100 percent, and can lie horizontally.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per group of bars. Required.",
+      },
+      {
+        name: "index",
+        type: "string",
+        description: "The key in each data object that names the group. Required.",
+      },
+      {
+        name: "categories",
+        type: "string[]",
+        description: "The keys to plot, one bar each. Required.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        default: "chart-1 to chart-6",
+        description: "Chart color tokens, in the order of categories.",
+      },
+      {
+        name: "type",
+        type: "\"default\" | \"stacked\" | \"percent\"",
+        default: "\"default\"",
+        description: "stacked puts bars on top of each other; percent shows each as a share of the total.",
+      },
+      {
+        name: "layout",
+        type: "\"vertical\" | \"horizontal\"",
+        default: "\"horizontal\"",
+        description: "Which way the bars run.",
+      },
+      {
+        name: "valueFormatter",
+        type: "(value: number) => string",
+        description: "Formats values on the axis and in the tooltip.",
+      },
+      {
+        name: "showLegend",
+        type: "boolean",
+        default: "true",
+        description: "Shows the legend above the chart.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value) => void",
+        description: "Makes bars and legend items clickable and reports the choice.",
+      },
+    ],
+    usage: `import { BarChart } from "@/components/ui/bar-chart"
+
+const data = [
+  { month: "Jan", Deposits: 2890 },
+  { month: "Feb", Deposits: 2756 },
+]
+
+export function Demo() {
+  return (
+    <BarChart
+      className="h-72"
+      data={data}
+      index="month"
+      categories={["Deposits"]}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Line Chart",
+    href: "/components/linechart",
+    category: "core",
+    isNew: true,
+    registry: "line-chart",
+    description: "A chart of lines that tracks how values change over time, one line per category.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/line-chart.tsx`,
+    dependencies: [{ name: "recharts" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "Hover or focus the chart to read every category at that point in a tooltip. Click a legend item to focus one line. Missing values leave a gap unless you connect them.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per point on the horizontal axis. Required.",
+      },
+      {
+        name: "index",
+        type: "string",
+        description: "The key in each data object that holds the horizontal axis value. Required.",
+      },
+      {
+        name: "categories",
+        type: "string[]",
+        description: "The keys to plot, one line each. Required.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        default: "chart-1 to chart-6",
+        description: "Chart color tokens, in the order of categories.",
+      },
+      {
+        name: "connectNulls",
+        type: "boolean",
+        default: "false",
+        description: "Draws the line across points that have no value.",
+      },
+      {
+        name: "valueFormatter",
+        type: "(value: number) => string",
+        description: "Formats values on the axis and in the tooltip.",
+      },
+      {
+        name: "showLegend",
+        type: "boolean",
+        default: "true",
+        description: "Shows the legend above the chart.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value) => void",
+        description: "Makes points and legend items clickable and reports the choice.",
+      },
+    ],
+    usage: `import { LineChart } from "@/components/ui/line-chart"
+
+const data = [
+  { month: "Jan", Deposits: 2890 },
+  { month: "Feb", Deposits: 2756 },
+]
+
+export function Demo() {
+  return (
+    <LineChart
+      className="h-72"
+      data={data}
+      index="month"
+      categories={["Deposits"]}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Combo Chart",
+    href: "/components/combochart",
+    category: "core",
+    isNew: true,
+    registry: "combo-chart",
+    description: "A chart that draws bars and lines together, so two kinds of values share one axis.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/combo-chart.tsx`,
+    dependencies: [{ name: "recharts" }, { name: "@worldstreet/icons" }],
+    interaction:
+      "Hover or focus the chart to read the bars and the lines at that point in a tooltip. Click a legend item to focus one series. With biaxial on, the lines get their own axis on the right.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per point on the horizontal axis. Required.",
+      },
+      {
+        name: "index",
+        type: "string",
+        description: "The key in each data object that holds the horizontal axis value. Required.",
+      },
+      {
+        name: "barSeries",
+        type: "{ categories: string[]; colors?; type? }",
+        description: "The categories drawn as bars, with their colors and an optional stacked type. Required.",
+      },
+      {
+        name: "lineSeries",
+        type: "{ categories: string[]; colors?; connectNulls? }",
+        description: "The categories drawn as lines.",
+      },
+      {
+        name: "enableBiaxial",
+        type: "boolean",
+        default: "false",
+        description: "Gives the lines their own axis on the right.",
+      },
+      {
+        name: "showLegend",
+        type: "boolean",
+        default: "true",
+        description: "Shows the legend above the chart.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value) => void",
+        description: "Makes points and legend items clickable and reports the choice.",
+      },
+    ],
+    usage: `import { ComboChart } from "@/components/ui/combo-chart"
+
+const data = [
+  { month: "Jan", Deposits: 2890, Withdrawals: 2338 },
+  { month: "Feb", Deposits: 2756, Withdrawals: 2103 },
+]
+
+export function Demo() {
+  return (
+    <ComboChart
+      className="h-72"
+      data={data}
+      index="month"
+      barSeries={{ categories: ["Deposits"] }}
+      lineSeries={{ categories: ["Withdrawals"] }}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Donut Chart",
+    href: "/components/donutchart",
+    category: "core",
+    isNew: true,
+    registry: "donut-chart",
+    description: "A ring or pie that shows how a total divides into parts.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/donut-chart.tsx`,
+    dependencies: [{ name: "recharts" }],
+    interaction:
+      "Hover or focus a slice to read its name and value in a tooltip. Click a slice to select it and click again to clear it. The donut shows a label in the middle, such as the total.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per slice. Required.",
+      },
+      {
+        name: "category",
+        type: "string",
+        description: "The key in each data object that names the slice. Required.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "The key in each data object that holds the size of the slice. Required.",
+      },
+      {
+        name: "variant",
+        type: "\"donut\" | \"pie\"",
+        default: "\"donut\"",
+        description: "A ring with a hole, or a full pie.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        default: "chart-1 to chart-6",
+        description: "Chart color tokens, in the order of the slices.",
+      },
+      {
+        name: "label",
+        type: "string",
+        default: "the total",
+        description: "Text in the middle of a donut.",
+      },
+      {
+        name: "valueFormatter",
+        type: "(value: number) => string",
+        description: "Formats values in the tooltip and the label.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value) => void",
+        description: "Makes slices clickable and reports the choice.",
+      },
+    ],
+    usage: `import { DonutChart } from "@/components/ui/donut-chart"
+
+const data = [
+  { asset: "Naira", amount: 4300000 },
+  { asset: "Dollar", amount: 2100000 },
+]
+
+export function Demo() {
+  return (
+    <DonutChart
+      className="size-64"
+      data={data}
+      category="asset"
+      value="amount"
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Spark Chart",
+    href: "/components/sparkchart",
+    category: "core",
+    isNew: true,
+    registry: "spark-chart",
+    description: "A small line, area or bar chart with no axes, for showing a trend inside a row or a card.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/spark-chart.tsx`,
+    dependencies: [{ name: "recharts" }],
+    interaction:
+      "Draws only the shape of the data, with no axes, legend or tooltip, so it fits beside a number. Use the area, line or bar version for the same data.",
+    props: [
+      {
+        name: "data",
+        type: "Record<string, any>[]",
+        description: "One object per point. Required.",
+      },
+      {
+        name: "index",
+        type: "string",
+        description: "The key in each data object that holds the horizontal axis value. Required.",
+      },
+      {
+        name: "categories",
+        type: "string[]",
+        description: "The keys to plot. Required.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        default: "chart-1 to chart-6",
+        description: "Chart color tokens, in the order of categories.",
+      },
+      {
+        name: "fill",
+        type: "\"gradient\" | \"solid\" | \"none\"",
+        default: "\"gradient\"",
+        description: "On SparkAreaChart, how the area is painted.",
+      },
+      {
+        name: "connectNulls",
+        type: "boolean",
+        default: "false",
+        description: "Draws across points that have no value.",
+      },
+    ],
+    usage: `import { SparkAreaChart } from "@/components/ui/spark-chart"
+
+const data = [
+  { day: "Mon", price: 1520 },
+  { day: "Tue", price: 1531 },
+]
+
+export function Demo() {
+  return (
+    <SparkAreaChart
+      className="h-10 w-28"
+      data={data}
+      index="day"
+      categories={["price"]}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Bar List",
+    href: "/components/barlist",
+    category: "core",
+    isNew: true,
+    registry: "bar-list",
+    description: "A ranked list where each row has a bar that shows its value against the largest.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/bar-list.tsx`,
+    dependencies: [],
+    interaction:
+      "Rows are sorted from largest to smallest and each bar is as wide as its share of the largest value. A row with a link opens it, and a row with a handler is a button that highlights on hover.",
+    props: [
+      {
+        name: "data",
+        type: "{ name: string; value: number; href?: string }[]",
+        description: "The rows. Required.",
+      },
+      {
+        name: "valueFormatter",
+        type: "(value: number) => string",
+        description: "Formats the value at the end of each row.",
+      },
+      {
+        name: "sortOrder",
+        type: "\"ascending\" | \"descending\" | \"none\"",
+        default: "\"descending\"",
+        description: "How rows are ordered.",
+      },
+      {
+        name: "showAnimation",
+        type: "boolean",
+        default: "false",
+        description: "Animates the bars when values change.",
+      },
+      {
+        name: "onValueChange",
+        type: "(row) => void",
+        description: "Makes each row a button and reports the row chosen.",
+      },
+    ],
+    usage: `import { BarList } from "@/components/ui/bar-list"
+
+const data = [
+  { name: "Food and drink", value: 184000 },
+  { name: "Transport", value: 96000 },
+]
+
+export function Demo() {
+  return <BarList data={data} />
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Category Bar",
+    href: "/components/categorybar",
+    category: "core",
+    isNew: true,
+    registry: "category-bar",
+    description: "A single bar split into ranges, with a marker that shows where a value falls.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/category-bar.tsx`,
+    dependencies: [],
+    interaction:
+      "The bar is cut into colored ranges whose sizes follow the values. A marker sits at the current value and shows a tooltip on hover or focus. Labels under the bar mark where each range ends.",
+    props: [
+      {
+        name: "values",
+        type: "number[]",
+        description: "The size of each range, in order. Required.",
+      },
+      {
+        name: "colors",
+        type: "AvailableChartColorsKeys[]",
+        description: "Chart color tokens, one for each range.",
+      },
+      {
+        name: "marker",
+        type: "{ value: number; tooltip?: string; showAnimation?: boolean }",
+        description: "Where the current value sits, with an optional tooltip.",
+      },
+      {
+        name: "showLabels",
+        type: "boolean",
+        default: "true",
+        description: "Shows the range ends under the bar.",
+      },
+    ],
+    usage: `import { CategoryBar } from "@/components/ui/category-bar"
+
+export function Demo() {
+  return (
+    <CategoryBar
+      values={[580, 120, 100, 100]}
+      colors={["chart-6", "chart-5", "chart-2", "chart-3"]}
+      marker={{ value: 742, tooltip: "742, Good" }}
+    />
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Progress Bar",
+    href: "/components/progressbar",
+    category: "core",
+    isNew: true,
+    registry: "progress-bar",
+    description: "A horizontal bar that fills to show how far along something is, with an optional label.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/progress-bar.tsx`,
+    dependencies: [{ name: "class-variance-authority" }],
+    interaction:
+      "The bar fills to value out of max. A label can sit to the right. Use the variant to color it for neutral, warning, error or success.",
+    props: [
+      {
+        name: "value",
+        type: "number",
+        default: "0",
+        description: "How far along it is.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "The value at which the bar is full.",
+      },
+      {
+        name: "variant",
+        type: "\"default\" | \"neutral\" | \"warning\" | \"error\" | \"success\"",
+        default: "\"default\"",
+        description: "The color of the bar.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Text to the right of the bar.",
+      },
+      {
+        name: "showAnimation",
+        type: "boolean",
+        default: "false",
+        description: "Animates the bar when the value changes.",
+      },
+    ],
+    usage: `import { ProgressBar } from "@/components/ui/progress-bar"
+
+export function Demo() {
+  return <ProgressBar value={72} label="72%" />
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Progress Circle",
+    href: "/components/progresscircle",
+    category: "core",
+    isNew: true,
+    registry: "progress-circle",
+    description: "A ring that fills to show how far along something is, with room for a value in the middle.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/progress-circle.tsx`,
+    dependencies: [{ name: "class-variance-authority" }],
+    interaction:
+      "The ring fills to value out of max, and whatever you put inside sits in the middle. Use the variant to color it for neutral, warning, error or success.",
+    props: [
+      {
+        name: "value",
+        type: "number",
+        default: "0",
+        description: "How far along it is.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "The value at which the ring is full.",
+      },
+      {
+        name: "variant",
+        type: "\"default\" | \"neutral\" | \"warning\" | \"error\" | \"success\"",
+        default: "\"default\"",
+        description: "The color of the ring.",
+      },
+      {
+        name: "radius",
+        type: "number",
+        default: "32",
+        description: "The outer radius in pixels.",
+      },
+      {
+        name: "strokeWidth",
+        type: "number",
+        default: "6",
+        description: "The thickness of the ring in pixels.",
+      },
+      {
+        name: "children",
+        type: "React.ReactNode",
+        description: "Content in the middle.",
+      },
+    ],
+    usage: `import { ProgressCircle } from "@/components/ui/progress-circle"
+
+export function Demo() {
+  return (
+    <ProgressCircle value={72}>
+      <span>72%</span>
+    </ProgressCircle>
+  )
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
+    name: "Tracker",
+    href: "/components/tracker",
+    category: "core",
+    isNew: true,
+    registry: "tracker",
+    description: "A row of small blocks that shows status over time, such as daily uptime.",
+    source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/tracker.tsx`,
+    dependencies: [{ name: "radix-ui" }],
+    interaction:
+      "Each block is one period and takes the color you give it. Hover or focus a block to read its tooltip. Blocks sit edge to edge and the ends are rounded.",
+    props: [
+      {
+        name: "data",
+        type: "{ color?: string; tooltip?: string }[]",
+        description: "One entry per block, with a color class and a tooltip. Required.",
+      },
+      {
+        name: "defaultBackgroundColor",
+        type: "string",
+        default: "\"bg-fg-muted\"",
+        description: "The color class for a block with no color.",
+      },
+      {
+        name: "hoverEffect",
+        type: "boolean",
+        default: "false",
+        description: "Dims a block on hover.",
+      },
+    ],
+    usage: `import { Tracker } from "@/components/ui/tracker"
+
+const data = [
+  { color: "bg-success-solid", tooltip: "Day 1: Operational" },
+  { color: "bg-error-solid", tooltip: "Day 2: Outage" },
+]
+
+export function Demo() {
+  return <Tracker data={data} />
+}`,
+    credits: ["Adapted from Tremor Raw (Apache-2.0)"],
+  },
+  {
     name: "Sidebar",
     href: "/components/sidebar",
     category: "core",
     isNew: true,
     registry: "sidebar",
-    description: "A navigation sidebar with grouped rows and a gray fill on the current row.",
+    description: "A navigation sidebar with grouped rows, a brand tint on the current row and a sheet on small screens.",
     source: `${REGISTRY_HOMEPAGE}/blob/main/components/ui/sidebar.tsx`,
     dependencies: [{ name: "radix-ui" }, { name: "@worldstreet/icons" }],
     interaction:
@@ -3137,7 +3839,7 @@ export function Demo() {
         name: "SidebarMenuButton isActive",
         type: "boolean",
         default: "false",
-        description: "Marks the current row with the gray fill and aria-current. Set data-filled on its icon, except for icons with a mark inside, such as BadgeCheckIcon and SettingsIcon.",
+        description: "Marks the current row with the brand tint and aria-current. Set data-filled on its icon, except for icons with a mark inside, such as BadgeCheckIcon and SettingsIcon.",
       },
       {
         name: "asChild",

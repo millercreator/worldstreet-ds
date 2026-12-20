@@ -20,6 +20,8 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Added
 
+- `area-chart`, `bar-chart`, `line-chart`, `combo-chart`, `donut-chart`, `spark-chart`, `bar-list`, `category-bar`, `progress-bar`, `progress-circle`, `tracker`: charts, adapted from Tremor Raw (Apache-2.0). Series use the `chart-1` to `chart-6` tokens, and the Chart items need the `recharts` package. Chart tooltips and legends still use the original Tremor styling and will be restyled in a later entry.
+  - Action: add what the platform needs with `npx shadcn@latest add @worldstreet/<name>`. Keep the Tremor credit in the copied files.
 - `sidebar`: a navigation sidebar with grouped rows, a count on a row, a sheet below 768px, and a `collapsible="icon"` variant that keeps the icons when it is closed and shows each label in a tooltip on hover. Rows are `rounded-control`, 40px tall, with a 24px icon, 14px medium text, and a clear brand tint (25% brand), brand-colored text and a filled icon on the current row.
   - Action: use it for any sidebar nav. If the platform has its own sidebar rows, change them to `rounded-control` to match.
 

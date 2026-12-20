@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-bar",
+  "title": "Progress Bar",
+  "description": "A horizontal bar that fills to show how far along something is, with an optional label.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://worldstreet-ds.vercel.app/r/foundation.json"
+  ],
+  "files": [
+    {
+      "path": "components/ui/progress-bar.tsx",
+      "content": "// adapted from Tremor Raw ProgressBar (Apache-2.0)\n\nimport React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst progressBarVariants = cva(\"h-full flex-col rounded-full\", {\n  variants: {\n    variant: {\n      default: \"bg-brand-solid\",\n      neutral: \"bg-fg-muted\",\n      warning: \"bg-warning-solid\",\n      error: \"bg-error-solid\",\n      success: \"bg-success-solid\",\n    },\n  },\n  defaultVariants: {\n    variant: \"default\",\n  },\n})\n\ninterface ProgressBarProps\n  extends React.HTMLProps<HTMLDivElement>,\n    VariantProps<typeof progressBarVariants> {\n  value?: number\n  max?: number\n  showAnimation?: boolean\n  label?: string\n}\n\nconst ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(\n  (\n    {\n      value = 0,\n      max = 100,\n      label,\n      showAnimation = false,\n      variant,\n      className,\n      ...props\n    }: ProgressBarProps,\n    forwardedRef,\n  ) => {\n    const safeValue = Math.min(max, Math.max(value, 0))\n    return (\n      <div\n        ref={forwardedRef}\n        className={cn(\"flex w-full items-center\", className)}\n        role=\"progressbar\"\n        aria-label=\"Progress bar\"\n        aria-valuenow={value}\n        aria-valuemax={max}\n        data-slot=\"progress-bar\"\n        {...props}\n      >\n        <div className=\"relative flex h-2 w-full items-center rounded-full bg-surface-strong\">\n          <div\n            className={cn(\n              progressBarVariants({ variant }),\n              showAnimation &&\n                \"transform-gpu transition-all duration-slow ease-standard motion-reduce:transition-none\",\n            )}\n            style={{\n              width: max ? `${(safeValue / max) * 100}%` : `${safeValue}%`,\n            }}\n          />\n        </div>\n        {label ? (\n          <span\n            className={cn(\n              // base\n              \"ml-2 whitespace-nowrap type-label\",\n              // text color\n              \"text-fg\",\n            )}\n          >\n            {label}\n          </span>\n        ) : null}\n      </div>\n    )\n  },\n)\n\nProgressBar.displayName = \"ProgressBar\"\n\nexport { ProgressBar, progressBarVariants, type ProgressBarProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -600,10 +600,220 @@
       ]
     },
     {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "A filled line chart that shows how values change over time, one area per category.",
+      "dependencies": [
+        "recharts",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/area-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/use-on-window-resize.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "A chart of bars that compares values across categories, vertical or horizontal.",
+      "dependencies": [
+        "recharts",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/use-on-window-resize.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "A chart of lines that tracks how values change over time, one line per category.",
+      "dependencies": [
+        "recharts",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/line-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/use-on-window-resize.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "combo-chart",
+      "type": "registry:ui",
+      "title": "Combo Chart",
+      "description": "A chart that draws bars and lines together, so two kinds of values share one axis.",
+      "dependencies": [
+        "recharts",
+        "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"
+      ],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/combo-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/use-on-window-resize.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "A ring or pie that shows how a total divides into parts.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/donut-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "spark-chart",
+      "type": "registry:ui",
+      "title": "Spark Chart",
+      "description": "A small line, area or bar chart with no axes, for showing a trend inside a row or a card.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/spark-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bar-list",
+      "type": "registry:ui",
+      "title": "Bar List",
+      "description": "A ranked list where each row has a bar that shows its value against the largest.",
+      "dependencies": [],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/bar-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "category-bar",
+      "type": "registry:ui",
+      "title": "Category Bar",
+      "description": "A single bar split into ranges, with a marker that shows where a value falls.",
+      "dependencies": [],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json", "https://worldstreet-ds.vercel.app/r/tooltip.json"],
+      "files": [
+        {
+          "path": "components/ui/category-bar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/chart-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "type": "registry:ui",
+      "title": "Progress Bar",
+      "description": "A horizontal bar that fills to show how far along something is, with an optional label.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/progress-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-circle",
+      "type": "registry:ui",
+      "title": "Progress Circle",
+      "description": "A ring that fills to show how far along something is, with room for a value in the middle.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/progress-circle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tracker",
+      "type": "registry:ui",
+      "title": "Tracker",
+      "description": "A row of small blocks that shows status over time, such as daily uptime.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["https://worldstreet-ds.vercel.app/r/foundation.json"],
+      "files": [
+        {
+          "path": "components/ui/tracker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "A navigation sidebar with grouped rows, a current-row fill and a sheet on small screens.",
+      "description": "A navigation sidebar with grouped rows, a brand tint on the current row and a sheet on small screens.",
       "dependencies": ["radix-ui", "@worldstreet/icons@https://raw.githubusercontent.com/millercreator/worldstreet-ds/main/public/icons/worldstreet-icons-1.0.0.tgz"],
       "registryDependencies": [
         "https://worldstreet-ds.vercel.app/r/foundation.json",
