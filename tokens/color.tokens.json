@@ -3998,6 +3998,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.sky.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.sky.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.violet.500}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
         }
       },
       "dark": {
@@ -4028,6 +4052,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.sky.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.sky.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.violet.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
         }
       }
     },
@@ -4060,6 +4108,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
         }
       },
       "dark": {
@@ -4090,6 +4162,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
         }
       }
     },
@@ -4122,6 +4218,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.rose.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.rose.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.purple.500}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.blue.600}"
         }
       },
       "dark": {
@@ -4152,6 +4272,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.rose.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.rose.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.purple.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.blue.400}"
         }
       }
     },
@@ -4184,6 +4328,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.mint.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.mint.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.violet.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
         }
       },
       "dark": {
@@ -4214,6 +4382,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.mint.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.mint.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.violet.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
         }
       }
     },
@@ -4246,6 +4438,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.coral.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.coral.600}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.green.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
         }
       },
       "dark": {
@@ -4276,6 +4492,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.coral.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.coral.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.green.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
         }
       }
     },
@@ -4308,6 +4548,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
         }
       },
       "dark": {
@@ -4338,6 +4602,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
         }
       }
     },
@@ -4370,6 +4658,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.magenta.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.violet.500}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
         }
       },
       "dark": {
@@ -4400,6 +4712,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.magenta.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.violet.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
         }
       }
     },
@@ -4432,6 +4768,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.lime.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.lime.800}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.purple.500}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.blue.600}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.amber.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.mint.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
         }
       },
       "dark": {
@@ -4462,6 +4822,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.lime.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.lime.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.purple.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.blue.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.amber.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.mint.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
         }
       }
     },
@@ -4494,6 +4878,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.purple.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.purple.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.lime.800}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.amber.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.sky.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.mint.700}"
         }
       },
       "dark": {
@@ -4524,6 +4932,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.purple.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.purple.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.lime.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.amber.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.sky.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.mint.400}"
         }
       }
     },
@@ -4556,6 +4988,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.cobalt.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
         }
       },
       "dark": {
@@ -4586,6 +5042,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.cobalt.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
         }
       }
     },
@@ -4618,6 +5098,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.scarlet.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.scarlet.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
         }
       },
       "dark": {
@@ -4648,6 +5152,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.scarlet.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.scarlet.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
         }
       }
     },
@@ -4680,6 +5208,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
         }
       },
       "dark": {
@@ -4710,6 +5262,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.gold.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
         }
       }
     },
@@ -4742,6 +5318,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.green.700}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.green.500}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
         }
       },
       "dark": {
@@ -4772,6 +5372,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.green.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.green.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
         }
       }
     },
@@ -4804,6 +5428,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.leaf.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
         }
       },
       "dark": {
@@ -4834,6 +5482,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.leaf.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
         }
       }
     },
@@ -4866,6 +5538,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.orchid.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.700}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.500}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
         }
       },
       "dark": {
@@ -4896,6 +5592,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.orchid.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.orchid.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.leaf.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.cobalt.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
         }
       }
     },
@@ -4928,6 +5648,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.azure.800}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.azure.700}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orange.600}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.500}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.700}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.violet.500}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.gold.700}"
         }
       },
       "dark": {
@@ -4958,6 +5702,30 @@
         "focus-ring": {
           "$type": "color",
           "$value": "{ws.color.azure.200}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{ws.color.azure.400}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{ws.color.orange.400}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{ws.color.magenta.400}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{ws.color.emerald.400}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{ws.color.violet.400}"
+        },
+        "chart-6": {
+          "$type": "color",
+          "$value": "{ws.color.gold.400}"
         }
       }
     }

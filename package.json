@@ -5,6 +5,7 @@
   "scripts": {
     "tokens": "node scripts/tokens/build.mjs",
     "tokens:check": "node scripts/tokens/build.mjs --check",
+    "tokens:charts": "node scripts/tokens/charts.mjs && node scripts/tokens/build.mjs",
     "tokens:ramps": "node scripts/tokens/ramps.mjs && node scripts/tokens/build.mjs",
     "predev": "npm run tokens",
     "dev": "next dev",

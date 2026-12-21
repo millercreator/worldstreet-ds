@@ -75,7 +75,7 @@ WorldStreet is a family of platforms. Each has one brand color; everything else 
 - Bright brands (dark text) hover one step lighter; deep brands (white text) hover one step darker.
 - In light, bright brands are under 3:1 against the page, so edge a control that needs a boundary with `border-brand-border`.
 - `bg-platform-<name>` with `text-platform-<name>-on` identifies another platform (switcher, app tile). Same in both themes. Never for text, actions or state.
-- Status, money, neutrals and charts never change per platform.
+- Status, money and neutrals never change per platform. Charts do: each platform has its own `chart-1` to `chart-6`, with `chart-1` in the brand color and the rest spread round the hue wheel from it. `npm run tokens:charts` rebuilds them from the brand ramp, and `npm run tokens` checks that every series shows on the page and that no two look alike.
 - Xtream, VSion, WorldWork, Crypto, WorldStore, WorldMeet, Prediction, WorldSpace and Tap sit near a status hue. Status always carries words and an icon. On Xtream, VSion and WorldWork, don't place a solid destructive button beside the solid primary.
 - To add a platform: pick a ramp anchor that gives 4.5:1 with white or dark text and sits well away from the others, add its ramp, `ws.platform` and `platformTheme` entries, then run `npm run tokens`.
 
@@ -104,7 +104,7 @@ Reach for a semantic utility first. It switches with the theme.
 | Gold text | `text-brand-text` |
 | Status | `text-success-text`, `bg-error-bg-subtle`, `border-warning-border`, `bg-info-solid text-info-on-solid` |
 | Money up or down | `text-gain-text`, `text-loss-text`, `bg-gain-bg-subtle` |
-| Charts | `fill-chart-1` to `fill-chart-6` |
+| Charts | `fill-chart-1` to `fill-chart-6`; the set follows `data-platform` |
 
 Each status family (`success`, `error`, `warning`, `info`, `processing`, `dispute`) has the same seven roles: `default`, `text`, `bg-subtle`, `bg-hover`, `border`, `solid`, `on-solid`.
 

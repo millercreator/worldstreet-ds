@@ -1,7 +1,7 @@
 // builds the generated css and figma files from tokens/*.tokens.json; --check only verifies
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { contrast } from "./color-math.mjs";
+import { contrast, hexToOklch } from "./color-math.mjs";
 import { typography } from "./typography.mjs";
 import { spacing } from "./spacing.mjs";
 import { sizing } from "./sizing.mjs";
@@ -231,6 +231,16 @@ function contrastChecks() {
         ["the sidebar tint on bg-canvas", contrast(tint, mixHex(t["bg-canvas"])), 1.1],
       ])
         results.push({ theme: `${platform} ${mode}`, pair, ratio, min, pass: ratio >= min });
+      // each platform has its own chart palette: every series shows on the surfaces a chart sits on, and no two look alike
+      for (let i = 1; i <= 6; i++) for (const bg of ["bg-canvas", "surface-default"]) test(`chart-${i}`, bg, 3);
+      const lab = (k) => {
+        const [L, C, H] = hexToOklch(mixHex(t[k]));
+        return [L, C * Math.cos((H * Math.PI) / 180), C * Math.sin((H * Math.PI) / 180)];
+      };
+      let nearest = Infinity;
+      for (let i = 1; i <= 6; i++)
+        for (let j = i + 1; j <= 6; j++) nearest = Math.min(nearest, Math.hypot(...lab(`chart-${i}`).map((v, n) => v - lab(`chart-${j}`)[n])));
+      results.push({ theme: `${platform} ${mode}`, pair: "closest two chart series (distance)", ratio: nearest * 100, min: 8, pass: nearest * 100 >= 8 });
       test("brand-on-solid", "brand-solid", 4.5);
       test("brand-on-solid", "brand-solid-hover", 4.5);
       for (const bg of ["bg-canvas", "surface-default", "surface-elevated"]) test("focus-ring", bg, 3);
