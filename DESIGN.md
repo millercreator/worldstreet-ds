@@ -82,7 +82,7 @@ Use a surface (`bg-surface-default`, borderless) only when:
 | Button or label floating over photos or video | `Button variant="glass"`, `liquid-glass liquid-glass-clear` | None |
 | Media in a collection | None | None: the rounded image is the shape |
 
-The only edges allowed: the focus ring, unchecked checkboxes and radios, the invalid-field line, rows of a dense data table, a 2px selection or unread ring, and the outlines that forced or increased contrast add back.
+The only edges allowed: the focus ring, unchecked checkboxes and radios, the invalid-field line, the `outline` button ring, rows of a dense data table, a 2px selection or unread ring, and the outlines that forced or increased contrast add back.
 
 Never outline cards, panels, rows or fields. Never divide a list with lines. Never put a surface inside a surface of the same tone.
 

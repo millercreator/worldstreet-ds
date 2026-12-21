@@ -23,6 +23,13 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 - `foundation`: each platform now has its own chart palette. `chart-1` is the brand color and `chart-2` to `chart-6` are spread round the hue wheel from it, so a chart on `forex` is sky-led and one on `vsion` is rose-led. Series on a platform whose brand is not red stay out of the loss and error hues. Without `data-platform` the palette is unchanged.
   - Action: update `foundation`, then check every chart on the platform in light and dark. A platform that read a series by its old color (for example `chart-1` as gold) needs to use the series, not the color.
 
+## 2026-12-22
+
+### Changed
+
+- `button`: `outline` is now a real outline, a transparent button with a 1px inset ring and a tonal fill on hover. It used to look the same as `secondary`. The ring is the one edge a button may have, and it does not change the button's size.
+  - Action: update `button`, then look at every `variant="outline"` on the platform. Use `secondary` where you want the grey fill.
+
 ## 2026-12-20
 
 ### Added
