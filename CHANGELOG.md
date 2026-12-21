@@ -27,7 +27,7 @@ Latest version of this file: https://raw.githubusercontent.com/millercreator/wor
 
 ### Changed
 
-- `button`: `outline` is now a real outline, a transparent button with a 1px inset ring and a tonal fill on hover. It used to look the same as `secondary`. The ring is the one edge a button may have, and it does not change the button's size.
+- `button`: `outline` is now a real outline, a transparent button with a subtle 1px inset ring and a tonal fill on hover. It used to look the same as `secondary`. The ring is the one edge a button may have, and it does not change the button's size.
   - Action: update `button`, then look at every `variant="outline"` on the platform. Use `secondary` where you want the grey fill.
 
 ## 2026-12-20

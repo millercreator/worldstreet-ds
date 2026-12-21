@@ -14,7 +14,7 @@ const buttonVariants = cva(
           "bg-error-solid text-error-on-solid hover:bg-error-solid/90",
         // the one outlined button: an inset 1px ring, so it never changes the size
         outline:
-          "text-fg inset-ring inset-ring-line-control hover:bg-surface-hover",
+          "text-fg inset-ring inset-ring-line hover:bg-surface-hover",
         secondary: "bg-surface-hover text-fg hover:bg-surface-strong",
         // the neutral accent for actions that should not be gold: near white on dark, near black on light
         inverse: "bg-inverse-solid text-inverse-on-solid hover:bg-inverse-solid-hover",
